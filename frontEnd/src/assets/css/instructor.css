@@ -1,0 +1,214 @@
+.instructor_left .title h1 {
+    font-size: 50px
+}
+
+.instructor_details p {
+    color: #fff
+}
+
+.instructor_left .intructor_btn {
+    background: #fff;
+    color: #000;
+    padding: 12px 46px;
+    border-radius: 30px;
+    font-weight: 800;
+    font-size: 20px;
+    display: inline-block
+}
+
+.instructor_right {
+    justify-content: flex-end;
+    display: flex
+}
+
+.instructor_right .image_wrapper {
+    border: 4px solid #fff;
+    background: #fff;
+    border-radius: 50%
+}
+
+.instructor_right .image_wrapper img {
+    border-radius: 50%;
+    height: 300px;
+    width: 300px;
+    object-fit: cover
+}
+
+.social_links>ul>li>a {
+    font-size: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.3s;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%
+}
+
+.social_links>ul>li>a:hover {
+    transform: translateY(-10px)
+}
+
+.social_links>ul {
+    margin-bottom: 0;
+    margin-top: 30px;
+    gap: 25px
+}
+
+.social_links>ul>li>a.instagram {
+    -webkit-text-fill-color: #Fff;
+    background: radial-gradient(circle at 33% 100%,#fed373 4%,#f15245 30%,#d92e7f 62%,#9b36b7 85%,#515ecf)
+}
+
+.social_links>ul>li>a.facebook {
+    background: #fff;
+    color: #4267B2
+}
+
+.social_links>ul>li>a.youtube {
+    color: red;
+    background: #fff0
+}
+
+.instructor_courses .title h1>.Idp_courses {
+    color: #fff;
+    text-shadow: -2px 0 #cccccc,0 -2px #cccccc,2px 0 #cccccc,0 2px #cccccc,2px 2px #cccccc,-2px -2px #cccccc,-2px 2px #cccccc,2px -2px #cccccc,6px 6px #fff;
+    font-size: 65px;
+    letter-spacing: 4px
+}
+
+.instructor_courses .title h1>.Idp_courses.categories_title {
+    font-size: 80px
+}
+
+.instructor_courses .title h1 {
+    text-transform: uppercase;
+    border: none
+}
+
+.instructor_courses .title h1 .main_title {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%,50%);
+    font-size: 55px
+}
+
+.instructor_sectionn_in_page .card-sectton {
+    margin-right: 0!important;
+    margin-bottom: 30px
+}
+
+.instructor_sectionn_in_page {
+    position: relative
+}
+
+.instructor_sectionn_in_page::-webkit-scrollbar {
+    display: none
+}
+
+.instructor_sectionn_in_page .marquee_text {
+    -webkit-transform: rotate(-4deg);
+    -ms-transform: rotate(-4deg);
+    transform: rotate(-4deg);
+    background: #FCE22A;
+    color: #fff;
+    padding: 10px;
+    white-space: nowrap;
+    position: relative;
+    z-index: -1;
+    opacity: .8;
+    overflow: hidden;
+    text-transform: capitalize;
+    position: absolute;
+    top: 90%;
+    width: 100%
+}
+
+.instructor_sectionn_in_page .marquee_text h1 {
+    font-size: 25px;
+    color: #000;
+    font-weight: 700;
+    z-index: -1;
+    position: relative;
+    margin: 0;
+    will-change: transform;
+    -webkit-animation: marquee 32s linear infinite;
+    animation: marquee 32s linear infinite
+}
+
+.instructor_main {
+    padding-top: 54px
+}
+
+@keyframes marquee {
+    from {
+        transform: translateX(0)
+    }
+
+    to {
+        transform: translateX(-50%)
+    }
+}
+
+@media(max-width: 1024px) {
+    .instructor_left .intructor_btn {
+        font-size:16px;
+        white-space: nowrap
+    }
+}
+
+@media(max-width: 767px) {
+    .instructor_left .intructor_btn {
+        background:#fff;
+        color: #000;
+        padding: 10px 14px;
+        border-radius: 30px;
+        font-weight: 800;
+        font-size: 20px;
+        display: inline-block;
+        cursor: pointer
+    }
+
+    .instructor_left .title h1 {
+        font-size: 35px
+    }
+
+    .instructor_courses .title h1>.Idp_courses.categories_title {
+        font-size: 30px
+    }
+
+    .instructor_left .intructor_btn {
+        font-size: 14px;
+        padding: 10px
+    }
+
+    .instructor_courses .title h1>.Idp_courses {
+        font-size: 30px
+    }
+
+    .instructor_courses .title h1 .main_title {
+        font-size: 30px
+    }
+
+    .instructor_right {
+        justify-content: center
+    }
+
+    .course_purchases .element-item:last-child {
+        margin-bottom: 0!important
+    }
+
+    .instructor_main {
+        padding-top: 0
+    }
+}
+
+@media(max-width: 330px) {
+    .instructor_courses .title h1>.Idp_courses {
+        font-size:27px
+    }
+}

@@ -1,0 +1,132 @@
+.register-form-container {
+  /* position: fixed;
+  left: 0; */
+  /* bottom: -100%; */
+  width: 100%;
+  padding: 15px;
+  background: #fff;
+  transition: 0.4s ease-in-out;
+  z-index: 9999;
+}
+
+.register-form-container.show {
+  /* bottom: 0; */
+}
+
+
+.modal-backdrop {
+  background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent black */
+}
+
+.modal-content {
+  background-color: white; /* Ensure modal content is white */
+}
+
+
+
+
+
+
+
+.modal{
+  background: #000000d1;
+}
+
+
+
+
+.success-full-dialog .mat-dialog-container {
+  padding: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  border-radius: 0 !important;
+}
+
+.success-wrapper {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.success-icon {
+  font-size: 120px;
+  color: #4caf50;
+  margin-bottom: 20px;
+}
+
+.success-title {
+  font-size: 48px;
+  font-weight: bold;
+  margin-bottom: 16px;
+}
+
+.success-subtitle {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.success-text {
+  font-size: 24px;
+  margin-bottom: 30px;
+}
+
+.success-btn {
+  font-size: 20px;
+  padding: 12px 40px;
+}
+
+::ng-deep mat-dialog-content {
+      align-content: center;
+}
+
+::ng-deep .green-btn {
+  background-color: #4caf50 !important;
+  color: white !important;
+  width: 100%;
+}
+
+::ng-deep .green-btn:hover {
+  background-color: #43a047 !important;
+}
+
+
+
+
+/* You can add these styles in your styles.css or component-specific CSS file */
+
+/* Custom Modal Body */
+.modal-body {
+  padding: 30px;
+}
+
+/* Big Icon Style */
+.icon-container i {
+  font-size: 5rem; /* You can change the size */
+  color: #28a745; /* Green color for success icon */
+}
+
+/* Center align text */
+.modal-body h4 {
+  font-size: 1.5rem;
+  margin-top: 20px;
+}
+
+/* Message Styling */
+.modal-body p {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #333;
+}
+
+
+::ng-deep mat-dialog-content{
+  width: 70vh;
+}
+::ng-deep mat-dialog-actions button{
+  font-size: 23px !important;
+  height: 63px !important;
+}

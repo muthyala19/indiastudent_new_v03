@@ -1,0 +1,53 @@
+.course-btn {
+  background: #007bff;
+  color: #fff;
+  border-radius: 6px;
+  padding: 6px 14px;
+  font-size: 14px;
+}
+
+.course-heading {
+  color: #0d6efd;
+    font-weight: 600 !important;
+    font-size: 24px;
+}
+
+.filled-box {
+  background: #007bff;
+  border-radius: 14px;
+  padding: 25px;
+  color: #fff;
+}
+
+.review-item {
+  border-bottom: 1px solid #ddd;
+  padding: 12px 0;
+}
+
+.nav-tabs li > a{
+    font-size: 18px; font-weight: bold;
+}
+.tab-pane p{
+    font-size: 18px;
+    line-height: 30px;
+}
+.rounded-circle {
+    border-radius: 5% !important;
+}
+.filled-box ul li {
+    list-style: disc; font-size: 15px; line-height: 30px;
+    font-weight: lighter;
+}
+.review-item strong {
+    color: #0d6efd;
+}
+
+  .list-group li{
+ padding-left: 0px; margin:  15px 0px;
+  } 
+  .review-item .fa-user-circle{
+    color: orangered;
+}
+.review-item{
+    margin-top: 20px;
+}

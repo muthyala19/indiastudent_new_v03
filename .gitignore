@@ -1,0 +1,10 @@
+# Ignore everything in frontEnd's build and node_modules
+/frontEnd/dist/
+/frontEnd/node_modules/
+/frontEnd/.angular/
+
+# Ignore OS/IDE junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

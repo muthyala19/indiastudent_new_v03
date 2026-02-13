@@ -1,0 +1,581 @@
+<div class="dashboard-container" style="
+    margin-top: 76px;
+">
+  <!-- Top Bar -->
+  <div class="top-bar row">
+    <div class="user-info col-12 col-md-6" *ngIf="userType != 'OC' && userType != 'NUT'">
+
+      <span class="promo-code" style="background-color: rgb(101, 165, 42); color: white;">
+        <i class="fas fa-tag"></i> Your Promo Code: <b *ngIf="isActive">{{ promoCode }}</b>
+      </span>
+      <span class="promo-code" style="background-color: brown; color: white;" (click)="showTab('table0')">
+        <i class="fas fa-coins"></i> Earned : Rs. {{ referral_count*15400 }}.00
+      </span>
+
+    </div>
+    <div class="user-info col-12 col-md-6" *ngIf="isActive">
+      <button class="btn add-bank" [class.active]="selectedTab === 'course'" (click)="showTab('course')"
+        style="background-color: rgb(221, 109, 5); color: white; cursor: pointer;">
+        <i class="fas fa-book"></i>
+        Access Courses
+      </button>
+      <button class="btn add-bank" [class.active]="selectedTab === 'table1'" (click)="showTab('table1')"
+        *ngIf="isActive && userType != 'OC'" style="background-color: rgb(45, 88, 230); color: white; cursor: pointer;">
+        <i class="fas fa-user"></i> My Referrals
+      </button>
+      <button class="btn add-bank" (click)="openPopup()" *ngIf="userType != 'OC'">
+        <i class="fas fa-university"></i> Add Bank Details
+      </button>
+
+    </div>
+
+  </div>
+
+
+
+
+
+
+  <style>
+    /* Mobile Responsive Styles */
+    @media (max-width: 768px) {
+      .promo-container{display: block !important;}
+      .promo-container > div, .top-bar > div{width: 100% !important; margin-top: 10px;}
+      .promo-container > button{ margin-top: 10px;}
+      .top-bar{padding: 0px !important;}
+      .btn.add-bank{padding: 5px !important;}
+    }
+
+    /* Desktop Styles */
+    @media (min-width: 769px) {}
+
+
+    input:disabled {
+  background-color: #b3b0b0 !important;
+}
+  </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <div class="promo-container d-flex align-items-center p-3 bg-light rounded" *ngIf="isActive && userType != 'OC'">
+    <!-- Left Side: Promotion Text -->
+    <div class="me-3 ">
+      <i class="fas fa-tag me-2 text-primary"></i>
+      <span class="fw-bold">Copy and Promote your promocode</span>
+    </div>
+
+    <!-- Middle: Promo Code Link -->
+    <div class="flex-grow-1 text-center">
+      <a href="#" class="promo-code text-decoration-none" (click)="copyPromoCode($event)">
+        <code class="user-select-all">https://indiastudent.com/code/{{promoCode}}</code>
+      </a>
+    </div>
+
+    <!-- Right Side: Copy Button -->
+    <button class="btn btn-outline-primary ms-3" (click)="copyPromoCode($event)"
+      [ngClass]="{ 'btn-success': isCopied }">
+      <span *ngIf="!isCopied">
+        <i class="far fa-copy me-1"></i> Copy
+      </span>
+      <span *ngIf="isCopied">
+        <i class="fas fa-check me-1"></i> Copied!
+      </span>
+    </button>
+  </div>
+</div>
+<!-- change here -->
+<div class="dashboard-container" *ngIf="!isActive  && userType!=='NUT'">
+  <!-- Course List -->
+  <div class="status-card card mb-4">
+    <div class="card-body">
+      <div class="d-flex">
+        <div class="flex-shrink-0">
+          <i class="fas fa-user-clock fa-3x text-primary"></i>
+        </div>
+        <div class="flex-grow-1 ms-4">
+          <!-- <i class="fas fa-clock me-2 text-primary"></i> -->
+          <h5 class="card-title" style="text-decoration: underline;">Account Activation</h5>
+          <h4 class="card-title">After checking your payment</h4>
+          <p _ngcontent-uin-c44="" class="card-text">Our admin team will activate your <b _ngcontent-uin-c44=""
+              style="padding: 5px; background-color: brown; color: white;">REFERRAL CODE</b> with <b
+              _ngcontent-uin-c44="" style="padding: 5px; background-color: rgb(12, 148, 119); color: white;">COURSES</b>
+            within <strong _ngcontent-uin-c44="">24 to 72 hours</strong>.</p>
+          <div class="alert alert-info mt-3">
+            <i class="fas fa-info-circle me-2"></i> We will inform you once activated.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container my-5 offer-options" *ngIf="userType != ''">
+  <div class="row justify-content-center">
+
+  <h4 class="text-center mb-4" *ngIf="userType != 'OC'">Pick an option and start learning today</h4>
+
+  <!-- COURSES + REFER (if not OC) -->
+  <div class="row" *ngIf="userType != 'OC'">
+
+    <!-- Option 1 -->
+    <div class="col-md-6 mb-4">
+      <div class="card h-100 payment-option">
+        <div class="card-header">
+          <div class="form-check">
+            <input class="form-check-input" type="radio" value="courseRefer"
+                   [(ngModel)]="selectedOption" name="paymentOption" id="option1" checked>
+            <label class="form-check-label fw-bold" for="option1">
+              Course + Refer Code (for referring business)
+            </label>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <div class="mb-2">
+            <span class="text-muted">Total Price: </span>
+            <span class="fw-bold fs-5">₹{{coursePriceList[0].orginalPrice}}</span>
+          </div>
+          <div  class="mb-2"  *ngIf="!isRefCode">
+            
+            <p style="font-size:14px; margin:0;">
+              <i class="fas fa-tag" style="color:#28a745;"></i>
+              <span style="color:#333; font-weight:600;"> Have a referral code?</span>
+              Enter it below to get <span style="color:#e63946; font-weight:700;">₹8,000 off</span>.
+            </p>
+
+            <p style="font-size:14px; margin:4px 0 0 0;">
+              <i class="fas fa-paper-plane" style="color:#007bff;"></i>
+              <span style="color:#333; font-weight:600;"> No code?</span>
+              Click <span style="color:#007bff; font-weight:700; cursor: pointer;" (click)="generatePromoCode(promoInput1)">Request</span> to get one and enjoy the same discount.
+            </p>
+
+
+
+          </div>
+
+          <!-- PROMO CODE SECTION -->
+          <div class="pricing-details mb-4">
+            <div class="form-group mb-3"  style="position: relative;">
+              <label class="form-label fw-bold text-muted" style="width: 100%;">
+                <i class="fas fa-tag me-2"></i>Promo Code
+                <!-- <span style="float: right; cursor: pointer; color: green;" *ngIf="!refCode" (click)="generatePromoCode(promoInput1)">
+                  <i class="fas fa-paper-plane me-1"></i> Request Promo Code
+                </span> -->
+              </label>
+
+              <input #promoInput1 class="form-control form-control bg-light"
+                     [(ngModel)]="refCode" [disabled]="isPromoCodeValid" maxlength="8"
+                     >
+					 
+			  <button  (click)="applyPromoCode({target:{value:refCode}})" [ngStyle]="{ background: isPromoCodeValid ? 'green' : '#007bff' }"
+                      style="z-index: 999;background: #007bff;color: white;border: none;padding: 4px 6px;border-radius: 6px;font-size: 29px;line-height: 29px;display: flex;flex-direction: column;align-items: self-end;text-align: center;cursor: pointer;width: 122px;position: absolute;right: 1px;top: 29px;">
+           <i class="fas fa-check-circle" style="font-size: 24px;top: 7px;position: absolute;left: 10px;"></i>
+                    <span style="margin-left: 8px;" [ngStyle]="{ fontSize: isPromoCodeValid ? '23px' : '' }">{{!isPromoCodeValid?'Apply':'Applied'}}</span>
+                     </button>
+
+              <div *ngIf="referrerName" class="mt-2 text-success">
+                <i class="fas fa-user me-2"></i>Referred by: {{ referrerName }}
+              </div>
+
+              <div *ngIf="promoCodeError" class="mt-2 text-danger">
+                <i class="fas fa-exclamation-circle me-2"></i>{{ promoCodeError }}
+              </div>
+
+              <div *ngIf="isLoading" class="mt-2">
+                <div class="spinner-border spinner-border-sm text-primary" role="status">
+                  <span class="visually-hidden">Loading...</span>
+                </div>
+                <span class="ms-2">Validating promo code...</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-2" *ngIf="isPromoCodeValid">
+            <span class="text-success">Discount got: ₹{{refCode?coursePriceList[0].discount:0}}</span>
+          </div>
+
+          <div class="mb-3">
+            <span class="text-muted">Now pay only: </span>
+            <span class="fw-bold fs-4 text-primary">₹{{isPromoCodeValid?coursePriceList[0].total:coursePriceList[0].orginalPrice}}</span>
+          </div>
+
+          <button class="btn btn-primary w-100"
+                  (click)="pay('21999', '15400')"
+                  [disabled]="selectedOption!='courseRefer'">Pay</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Option 2 -->
+    <div class="col-md-6 mb-4">
+      <div class="card h-100 payment-option">
+        <div class="card-header">
+          <div class="form-check">
+            <input class="form-check-input" type="radio" value="courseNoRefer"
+                   [(ngModel)]="selectedOption" name="paymentOption" id="option2">
+            <label class="form-check-label fw-bold" for="option2">
+              Only Courses
+            </label>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <div class="mb-2" >
+            <span class="text-muted">Total Price: </span>
+            <span class="fw-bold fs-5">₹{{coursePriceList[1].orginalPrice}}</span>
+          </div>
+
+          <div  class="mb-2"  *ngIf="!isRefCode">
+            
+            <p style="font-size:14px; margin:0;">
+              <i class="fas fa-tag" style="color:#28a745;"></i>
+              <span style="color:#333; font-weight:600;"> Have a referral code?</span>
+              Enter it below to get <span style="color:#e63946; font-weight:700;">₹4,000 off</span>.
+            </p>
+
+            <p style="font-size:14px; margin:4px 0 0 0;">
+              <i class="fas fa-paper-plane" style="color:#007bff;"></i>
+              <span style="color:#333; font-weight:600;"> No code?</span>
+              Click <span style="color:#007bff; font-weight:700; cursor: pointer;" (click)="generatePromoCode(promoInput1)">Request</span> to get one and enjoy the same discount.
+            </p>
+
+
+
+          </div>
+
+          <!-- PROMO CODE SECTION -->
+          <div class="pricing-details mb-4">
+            <div class="form-group mb-3" style="position: relative;">
+              <label class="form-label fw-bold text-muted" style="width: 100%;">
+                <i class="fas fa-tag me-2"></i>Promo Code
+                 <!-- <span style="float: right; cursor: pointer; color: green;" *ngIf="!refCode" (click)="generatePromoCode(promoInput)">
+                  <i class="fas fa-paper-plane me-1"></i> Request Promo Code
+                </span> -->
+              </label>
+
+              <input class="form-control bg-light" #promoInput
+                     [(ngModel)]="refCode" [disabled]="isPromoCodeValid" maxlength="8"
+                    >
+                     <button  (click)="applyPromoCode({target:{value:refCode}})" [ngStyle]="{ background: isPromoCodeValid ? 'green' : '#007bff' }"
+                      style="z-index: 999;background: #007bff;color: white;border: none;padding: 4px 6px;border-radius: 6px;font-size: 29px;line-height: 29px;display: flex;flex-direction: column;align-items: self-end;text-align: center;cursor: pointer;width: 122px;position: absolute;right: 1px;top: 29px;">
+           <i class="fas fa-check-circle" style="font-size: 24px;top: 7px;position: absolute;left: 10px;"></i>
+                    <span style="margin-left: 8px;" [ngStyle]="{ fontSize: isPromoCodeValid ? '23px' : '' }">{{!isPromoCodeValid?'Apply':'Applied'}}</span>
+                     </button>
+
+              <div *ngIf="referrerName" class="mt-2 text-success">
+                <i class="fas fa-user me-2"></i>Referred by: {{ referrerName }}
+              </div>
+
+              <div *ngIf="promoCodeError" class="mt-2 text-danger">
+                <i class="fas fa-exclamation-circle me-2"></i>{{ promoCodeError }}
+              </div>
+
+              <div *ngIf="isLoading" class="mt-2">
+                <div class="spinner-border spinner-border-sm text-primary"></div>
+                <span class="ms-2">Validating promo code...</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-2" *ngIf="isPromoCodeValid">
+            <span class="text-success">Discount got: ₹{{refCode?coursePriceList[1].discount:0}}</span>
+          </div>
+
+          <div class="mb-3">
+            <span class="text-muted">Now pay only: </span>
+            <span class="fw-bold fs-4 text-primary">₹{{isPromoCodeValid?coursePriceList[1].total:coursePriceList[1].orginalPrice}}</span>
+          </div>
+
+          <button class="btn btn-primary w-100"
+                  (click)="pay('9999', '5000')"
+                  [disabled]="selectedOption!='courseNoRefer' && promoCodeError==''">Pay</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+  <!-- BUY REFER CODE (only if not NUT) -->
+  <div class="row" *ngIf="userType!=='NUT'">
+    <div class="col-md-6 mb-4">
+      <div class="card h-100 payment-option">
+        <div class="card-header">
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="paymentOption" id="option3" style="display: none;">
+            <label class="form-check-label fw-bold" for="option3">
+              Buy Refer Code (for referring business)
+            </label>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <div class="mb-2">
+            <span class="text-muted">Total Price: </span>
+            <span class="fw-bold fs-5">₹16,000</span>
+          </div>
+
+          <!-- PROMO CODE SECTION -->
+          <!-- <div class="pricing-details mb-4">
+            <div class="form-group mb-3">
+              <label class="form-label fw-bold text-muted">
+                <i class="fas fa-tag me-2"></i>Promo Code
+              </label>
+
+              <input class="form-control bg-light"
+                     [(ngModel)]="refCode"
+                     (blur)="applyPromoCode($event)">
+
+              <div *ngIf="referrerName" class="mt-2 text-success">
+                <i class="fas fa-user me-2"></i>Referred by: {{ referrerName }}
+              </div>
+
+              <div *ngIf="promoCodeError" class="mt-2 text-danger">
+                <i class="fas fa-exclamation-circle me-2"></i>{{ promoCodeError }}
+              </div>
+
+              <div *ngIf="isLoading" class="mt-2">
+                <div class="spinner-border spinner-border-sm text-primary"></div>
+                <span class="ms-2">Validating promo code...</span>
+              </div>
+
+            </div>
+          </div> -->
+
+          <div class="mb-2">
+            <span class="text-success">Discount got: ₹4,000</span>
+          </div>
+
+          <div class="mb-3">
+            <span class="text-muted">Now pay only: </span>
+            <span class="fw-bold fs-4 text-primary">₹12,000</span>
+          </div>
+
+          <button class="btn btn-primary w-100" (click)="pay('12000', '6000', true)">Pay</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</div>
+
+
+<style>
+.payment-option {
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.payment-option:hover {
+  border-color: #0d6efd;
+  transform: translateY(-5px);
+}
+
+.form-check-input:checked + .form-check-label {
+  color: #0d6efd;
+}
+
+.card-header .form-check {
+  margin-bottom: 0;
+}
+
+.btn-primary {
+  background-color: #0d6efd;
+  border-color: #0d6efd;
+}
+
+.btn-outline-primary {
+  color: #0d6efd;
+  border-color: #0d6efd;
+}
+
+.btn-outline-primary:hover {
+  background-color: #0d6efd;
+  border-color: #0d6efd;
+}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="dashboard-container" *ngIf="selectedTab=='course'">
+  <!-- Course List -->
+  <div class="status-card card mb-4" *ngIf="!isActive">
+    <div class="card-body">
+      <div class="d-flex">
+        <div class="flex-shrink-0">
+          <i class="fas fa-user-clock fa-3x text-primary"></i>
+        </div>
+        <div class="flex-grow-1 ms-4">
+          <!-- <i class="fas fa-clock me-2 text-primary"></i> -->
+          <h5 class="card-title" style="text-decoration: underline;">Account Activation</h5>
+          <h4 class="card-title">After checking your payment</h4>
+          <p _ngcontent-uin-c44="" class="card-text">Our admin team will activate your <b _ngcontent-uin-c44=""
+              style="padding: 5px; background-color: brown; color: white;">REFERRAL CODE</b> with <b
+              _ngcontent-uin-c44="" style="padding: 5px; background-color: rgb(12, 148, 119); color: white;">COURSES</b>
+            within <strong _ngcontent-uin-c44="">24 to 72 hours</strong>.</p>
+          <div class="alert alert-info mt-3">
+            <i class="fas fa-info-circle me-2"></i> We will inform you once activated.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="course-list" *ngIf="isActive">
+    Go to below website and check you courses
+    <h1>
+      <a href="https://www.indiastudent.in" target="_blank">www.indiastudent.in</a>
+    </h1>
+  </div>
+  <!-- <div class="course-list" *ngIf="isActive">
+    <h2><i class="fas fa-graduation-cap"></i> Your Courses</h2>
+    <div class="course-card" *ngFor="let course of courses">
+      <div class="course-info">
+        <h3>{{ course.title }}</h3>
+        <p>{{ course.description }}</p>
+        <span class="duration">{{ course.duration }}</span>
+      </div>
+      <a [href]="course.playUrl" class="play-btn">
+        <i class="fas fa-play"></i> Play
+      </a>
+    </div>
+  </div> -->
+</div>
+
+<div *ngIf="refData.length==0 && userType != 'OC' && userType != 'NUT'" class="dashboard-container">
+  NO Referals
+</div>
+<div *ngIf="refData.length>0" class="dashboard-container">
+  <app-referral-tracker [refData]="refData" *ngIf="isActive && selectedTab=='table1'"></app-referral-tracker>
+</div>
+
+<!-- Popup Modal -->
+<div class="modal-backdrop" *ngIf="showPopup">
+  <div class="modal-box" *ngIf="hasAccountDetails">
+    <h3><i class="fas fa-university"></i> My Account Details</h3>
+    <!-- <pre>{{ myAccountDetails | json }}</pre>
+      -->
+    <i>You already added account details</i>
+    <br>
+    <br>
+    <!-- <p><strong>User ID:</strong> {{ myAccountDetails?.userId }}</p> -->
+    <p><strong>Account Holder:</strong> {{ myAccountDetails?.accountHolder }}</p>
+    <p><strong>Account Number:</strong> {{ myAccountDetails?.accountNumber }}</p>
+    <p><strong>IFSC Code:</strong> {{ myAccountDetails?.ifscCode }}</p>
+    <p><strong>Bank Name:</strong> {{ myAccountDetails?.bankName }}</p>
+    <p><strong>Created At:</strong> {{ myAccountDetails?.createdAt }}</p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-secondary" (click)="closePopup()">Close</button>
+    </div>
+  </div>
+  <div class="modal-box" *ngIf="!hasAccountDetails">
+    <h3><i class="fas fa-university"></i> Add Bank Details</h3>
+
+    <form [formGroup]="bankForm" (ngSubmit)="submitBankDetails()">
+      <div class="form-group">
+        <label>Account Holder</label>
+        <input type="text" class="form-control" formControlName="accountHolder">
+      </div>
+
+      <div class="form-group">
+        <label>Account Number</label>
+        <input type="text" class="form-control" formControlName="accountNumber">
+      </div>
+
+      <div class="form-group">
+        <label>Re-enter Account Number</label>
+        <input type="text" class="form-control" formControlName="reAccountNumber">
+        <!-- Error message -->
+        <small class="text-danger"
+          *ngIf="bankForm.errors?.['accountMismatch'] && bankForm.get('reAccountNumber')?.touched">
+          Account numbers do not match!
+        </small>
+
+      </div>
+
+      <div class="form-group">
+        <label>IFSC Code</label>
+        <input type="text" class="form-control" formControlName="ifscCode">
+      </div>
+
+      <div class="form-group">
+        <label>Bank Name</label>
+        <input type="text" class="form-control" formControlName="bankName">
+      </div>
+
+      <div class="modal-actions">
+        <button type="submit" class="btn btn-success" [disabled]="bankForm.invalid">Submit</button>
+        <button type="button" class="btn btn-secondary" (click)="closePopup()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+
+<style>
+.payment-option {
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.payment-option:hover {
+  border-color: #0d6efd;
+  transform: translateY(-5px);
+}
+
+.form-check-input:checked + .form-check-label {
+  color: #0d6efd;
+}
+
+.card-header .form-check {
+  margin-bottom: 0;
+}
+
+.btn-primary {
+  background-color: #0d6efd;
+  border-color: #0d6efd;
+}
+
+.btn-outline-primary {
+  color: #0d6efd;
+  border-color: #0d6efd;
+}
+
+.btn-outline-primary:hover {
+  background-color: #0d6efd;
+  border-color: #0d6efd;
+}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>

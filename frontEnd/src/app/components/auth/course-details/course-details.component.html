@@ -1,0 +1,199 @@
+<br>
+<br>
+<br>
+<!-- {{courseDetail | json}} -->
+<!-- --- {{imageIndex}}--- tttttttttttttttttttttttttt
+--- {{getImageName(imageIndex)}}--- tttttttttttttttttttttttttt
+--- {{imageUrl}}--- tttttttttttttttttttttttttt -->
+<div class="container my-5" *ngIf="courseDetail">
+  <div class="row g-4">
+
+    <!-- LEFT 60% -->
+    <div class="col-lg-7">
+
+      <!-- VIDEO AREA -->
+     
+      <div class="bg-light rounded mb-3 d-flex align-items-center justify-content-center" 
+      style="height:350px;background-position: center;"  
+      *ngIf="!isPlaying"
+      (click)="isPlaying = true"
+      [style.backgroundImage]="'url('+imageUrl + ')'">
+      <i class="fas fa-play-circle fa-3x text-primary" style="background: white; border-radius: 50%;"></i>
+      <!-- [style.backgroundImage]="'url(../../../../assets/images/course/' + getImageName(imageIndex) + ')'"> -->
+      </div>
+      <div class="bg-light rounded mb-3 d-flex align-items-center justify-content-center" >
+        <video
+            *ngIf="isPlaying"
+            class="w-100"
+            controls
+            autoplay
+            style="height: 350px;"
+          >
+            <source [src]="videoUrl" type="video/mp4" />
+          </video>
+      </div>
+
+      <!-- TITLE + BUY -->
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="course-heading mb-0">{{courseDetail?.title}}</h4>
+        <!-- <button class="btn course-btn">Buy Now</button> -->
+      </div>
+
+      <!-- META -->
+      <div class="mb-3">
+        <button class="btn btn-primary btn-sm me-2">Career</button>
+        <span style="float: right;"><i class="fas fa-language me-1"></i><b>Languages: </b>
+           <b *ngFor="let item of courseDetail?.details.languages; let i = index">{{item}} <i style="font-style: normal;" *ngIf="i != courseDetail?.details.languages.length-1">/ </i> </b>
+          </span>
+      </div>
+
+      <!-- TABS -->
+      <ul class="nav nav-tabs mb-3">
+        <li class="nav-item">
+          <a class="nav-link active" data-bs-toggle="tab" href="#about">About Course</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" data-bs-toggle="tab" href="#req">Requirements</a>
+        </li>
+      </ul>
+
+      <div class="tab-content mb-4">
+        <div class="tab-pane fade show active" id="about">
+          <p>{{courseDetail?.details?.aboutCourse}}</p>
+        </div>
+        <div class="tab-pane fade" id="req">
+          <p>{{courseDetail?.details?.requirements}}</p>
+        </div>
+      </div>
+
+      
+    </div>
+
+    <!-- RIGHT 40% -->
+    <div class="col-lg-5">
+
+      <!-- COURSE OVERVIEW -->
+      <div class="border rounded p-3 mb-4">
+        <h5 class="course-heading" style="font-size: 18px;">Course Overview</h5>
+        <p class="mb-2">{{courseDetail?.details.lessons}} <span style="color: #0d6efd;">• {{courseDetail?.hours}} Hours</span></p>
+
+        <div class="d-flex justify-content-between align-items-center mt-4">
+          <span>1. {{courseDetail?.details.courseOverview[0]}} <i class="fas fa-play-circle fa-1x text-primary"></i></span>
+          <button class="btn btn-sm btn-primary">Free</button>
+        </div>
+
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item" *ngFor="let item of courseDetail?.details.courseOverview | slice:1; let i = index">
+            {{i+2}}. {{item}}
+            <i class="fas fa-play-circle fa-1x text-muted"></i>
+          </li>
+        </ul>
+      </div>
+
+      <!-- INSTRUCTOR -->
+      <!-- <div class="border rounded p-3 text-center">
+        <img src="../../../../assets/images/profile007.jpg" class="rounded-circle mb-2">
+        <h6 class="mb-0" style="font-size: 20px;">Naresh Chary</h6>
+      </div> -->
+
+    </div>
+
+
+     <!-- LEFT 60% -->
+    <div class="col-lg-7" *ngIf="courseDetail?.details.reviews.length == 0">-</div>
+    <div class="col-lg-7" *ngIf="courseDetail?.details.reviews.length > 0">
+
+        <!-- REVIEWS -->
+      <h5 class="course-heading" style="font-size: 18px; display: none;">Reviews</h5>
+
+      <div style="display: none;" class="review-item" *ngFor="let item of courseDetail?.details.reviews">
+        <div class="d-flex">
+          <i class="fas fa-user-circle fa-2x me-2"></i>
+          <div>
+            <strong>{{item.name}}</strong>
+            <div class="text-muted">
+              {{item.message}}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      
+
+ 
+
+    </div>
+     <!-- RIGHT 40% -->
+    <div class="col-lg-5">
+        <!-- INSTRUCTOR -->
+      <div class="border rounded p-3 text-center">
+        <!-- <img src="../../../../assets/images/profile007.jpg" class="rounded-circle mb-2">
+        <h6 class="mb-0" style="font-size: 20px;">{{courseDetail?.details.instructor.name}}</h6>
+        <label class="mb-0" style="font-size: 15px;">{{courseDetail?.details.instructor.experience}}</label>
+        <label class="mb-0" style="font-size: 15px;">{{courseDetail?.details.instructor.qualification}}</label> -->
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<div class="container my-5" *ngIf="courseDetail">
+  <div class="row g-4">
+
+    <div class="col-md-6">
+      <div class="filled-box" style="background-color: #263f58;">
+        <h5 style="font-size: 26px !important;">Here’s what you’ll learn</h5>
+        <ul>
+          <li *ngFor="let item of courseDetail?.details?.youWillLearn">{{item}}</li>
+        </ul>
+        <!-- <ul><li>Create and optimize a professional LinkedIn profile for maximum visibility.</li><li>Develop content strategies to engage and grow your audience.</li><li>Learn proven techniques to attract and connect with potential clients.</li><li>Master growth and engagement strategies to expand your LinkedIn network.</li><li>Build a personal brand that stands out and drives professional success.</li></ul> -->
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="filled-box" style="background-color: #017362;">
+        <h5 style="font-size: 26px !important;">Course Bundle Summary</h5>
+        <ul>
+          <li>Learn High-Demanded Skills.</li>
+          <li>Access 36 premium digital courses with lifetime access.</li>
+          <li>Attract clients and unlock new business opportunities.</li>
+          <li>Earn money by doing Freelancing through our Courses.</li>
+          <li>Earn Money by referring our courses.</li>
+          <li>Empower yourself to achieve success and grow every day.</li>
+          <li>LEARN - EARN - REFER</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<div class="container my-5">
+  <div class="filled-box" style="background: #017362; position: relative;">
+    <div class="row align-items-center">
+
+      <!-- LEFT TEXT -->
+      <div class="col-md-7" >
+        <h4 style="font-size: 33px !important;">You've built real skills. Now prove them.</h4>
+        <p style="color: white; font-size: 18px;">
+          Download your MSME-certified E-Certificate and showcase your credibility
+          to recruiters and clients.
+        </p>
+        <button class="btn btn-light fw-bold">Get My Certificate</button>
+      </div>
+
+      <!-- RIGHT IMAGE -->
+      <div class="col-md-5 text-end">
+        <img src="../.././../../assets/images/certificate.jpg" class="img-fluid rounded" style="
+    position: absolute;
+    right: 42px;
+    width: 320px;
+    top: -26px;
+">
+      </div> 
+
+    </div>
+  </div>
+</div>

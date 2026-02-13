@@ -1,0 +1,179 @@
+/* section {
+  padding: 70px 0;
+  color: #fff;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.container {
+  width: 92%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.hero-section {
+  background: radial-gradient(circle at top left, #0e2a47, #020b18);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.feature-box p {
+    color: #1e90ff !important;
+}
+
+.hero-left h1 {
+  font-size: 36px;
+  font-weight: 700;
+  color: #1e90ff;
+}
+
+.hero-left h2 {
+  font-size: 42px;
+  margin: 8px 0 25px;
+}
+
+.hero-features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.feature-box {
+  background: rgba(255,255,255,0.08);
+  padding: 18px;
+  border-radius: 14px;
+}
+
+.feature-box.highlight {
+  border: 2px solid #f44336;
+}
+
+.hero-right img {
+  width: 100%;
+  max-width: 360px;
+}
+
+.skills-section {
+  background: #040f1f;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+  margin-top: 35px;
+}
+
+.skill-box {
+  background: rgba(255,255,255,0.07);
+  padding: 20px;
+  text-align: center;
+  border-radius: 14px;
+}
+
+.journey-section {
+  background: radial-gradient(circle, #071b33, #030b18);
+}
+
+.journey-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+.journey-left img {
+  width: 100%;
+  max-width: 380px;
+  margin-top: 20px;
+}
+
+.step-box {
+  background: rgba(255,255,255,0.08);
+  padding: 18px;
+  border-left: 4px solid #1e90ff;
+  margin-bottom: 18px;
+}
+
+.income-section {
+  background: #020b18;
+  text-align: center;
+}
+
+.income-note {
+  color: #ff5252;
+  margin-top: 10px;
+}
+
+.income-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+  margin-top: 35px;
+}
+
+.income-card {
+  background: linear-gradient(145deg, #0b3a75, #041327);
+  padding: 26px;
+  border-radius: 18px;
+}
+
+.income-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 35px;
+  gap: 20px;
+}
+
+.action-box {
+  background: rgba(255,255,255,0.08);
+  padding: 16px;
+  border-radius: 12px;
+}
+
+.cta-section {
+  background: #010916;
+}
+
+.cta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.btn-primary {
+  background: #1e88ff;
+  padding: 12px 28px;
+  color: #fff;
+  border-radius: 30px;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-outline {
+  border: 2px solid #1e88ff;
+  color: #1e88ff;
+  padding: 10px 26px;
+  border-radius: 30px;
+  text-decoration: none;
+}
+
+.mt {
+  margin-top: 18px;
+  display: inline-block;
+}
+
+@media(max-width: 768px) {
+  .hero-grid,
+  .journey-grid,
+  .cta-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .income-actions {
+    grid-template-columns: 1fr;
+  }
+} */

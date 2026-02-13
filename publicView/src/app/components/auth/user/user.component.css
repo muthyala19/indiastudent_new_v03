@@ -1,0 +1,83 @@
+.admin-container {
+  padding: 20px;
+}
+
+.loading-spinner {
+  text-align: center;
+  padding: 20px;
+  color: #666;
+}
+
+.table-responsive {
+  margin-top: 20px;
+}
+
+.badge {
+  font-size: 0.9em;
+  padding: 5px 10px;
+}
+
+.form-switch {
+  display: flex;
+  align-items: center;
+}
+
+.form-switch .form-check-input {
+  margin-right: 10px;
+}
+
+.table th i {
+  margin-right: 8px;
+}
+
+.button-group {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.btn {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  /* font-weight: 600; */
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn i {
+  font-size: 16px;
+}
+
+/* Different colors */
+.btn:nth-child(1) { background-color: #0c9153; }
+.btn:nth-child(2) { background-color: #d40d4f; }
+.btn:nth-child(3) { background-color: #d45d0d; }
+
+/* Active button effect */
+.btn.active {
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.349);
+  transform: translateY(-5px);
+  border: 1px solid white;
+}
+
+
+.dashboard-title {
+  display: flex;
+  align-items: center;
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  color: #333;
+  gap: 10px;
+}
+
+.dashboard-title i {
+  color: #0c9153; /* green accent for dashboard */
+  font-size: 24px;
+}

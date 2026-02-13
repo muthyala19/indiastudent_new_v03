@@ -1,0 +1,151 @@
+  @media (min-width: 970px) {
+            .nm-view.col-lg-2 {
+              width: 40%;
+            }
+
+            .nm-view.d-lg-none {
+              display: block !important;
+            }
+
+            .nm-view {
+              display: block;
+              width: auto;
+            }
+          }
+
+          @media (max-width: 970px) {
+            .mv-d-n {
+              display: none !important;
+            }
+          }
+
+          .user-cion-m {
+            width: 100px;
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            color: white;
+
+          }
+
+          .mobile-div h1 {
+            color: white;
+            text-align: left;
+            margin-top: 25px !important;
+            width: 159px;
+          }
+
+          .mobile-div {
+            width: 56%;
+            position: absolute;
+            right: 0px;
+            top: 0px;
+            z-index: 9999;
+          }
+
+          .m-view {}
+
+
+
+          .dialog-container {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+  }
+
+  .fp-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+  }
+
+  .fp-modal {
+    position: relative;
+    background: #fff;
+    border-radius: 8px;
+    width: 360px;
+    max-width: 94%;
+    z-index: 1000;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    font-family: Arial, sans-serif;
+  }
+
+  .fp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid #eee;
+  }
+
+  .fp-body {
+    padding: 16px;
+  }
+
+  .form-group {
+    margin-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .form-group input {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+  }
+
+  .error small {
+    color: #d9534f;
+  }
+
+  .fp-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .btn-primary {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 4px;
+    background: #007bff;
+    color: #fff;
+    cursor: pointer;
+  }
+
+  .btn-primary[disabled] {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .btn-secondary {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background: #fff;
+    cursor: pointer;
+  }
+
+  .close-btn {
+    background: transparent;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+  }
+
+  .success {
+    color: #2e7d32;
+    margin-top: 8px;
+  }
+
+  .fixed-moving-bottom, .fixed-moving-top{
+    position: fixed !important;
+    display: flex !important;
+    top: 0 !important;
+    left: 0 !important;
+  }

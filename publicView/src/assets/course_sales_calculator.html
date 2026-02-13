@@ -1,0 +1,679 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Sales Income Calculator</title> -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .branding {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 20px 40px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            display: inline-block;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .brand-name {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #ffd700;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.4);
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .brand-tagline {
+            font-size: 1.4rem;
+            color: white;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header .price-tag {
+            font-size: 1.8rem;
+            color: #ffd700;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+        }
+
+        .card.tier1::before {
+            background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .card.tier2::before {
+            background: linear-gradient(90deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        .card.tier3::before {
+            background: linear-gradient(90deg, #fa709a 0%, #fee140 100%);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .card-title-section h2 {
+            font-size: 1.6rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .card-level {
+            font-size: 0.9rem;
+            color: #666;
+            font-style: italic;
+        }
+
+        .tier-badge {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.4rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .card.tier1 .tier-badge {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .card.tier2 .tier-badge {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        .card.tier3 .tier-badge {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        .slider-container {
+            margin-bottom: 30px;
+        }
+
+        .slider-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .slider-label {
+            font-weight: 600;
+            color: #333;
+            font-size: 1.05rem;
+        }
+
+        .slider-value-display {
+            font-size: 1.8rem;
+            font-weight: bold;
+            padding: 8px 20px;
+            border-radius: 12px;
+            color: white;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        .card.tier1 .slider-value-display {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .card.tier2 .slider-value-display {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        .card.tier3 .slider-value-display {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        .slider-wrapper {
+            position: relative;
+            padding: 10px 0;
+        }
+
+        .slider {
+            width: 100%;
+            height: 10px;
+            border-radius: 5px;
+            outline: none;
+            -webkit-appearance: none;
+            cursor: pointer;
+            background: #e0e0e0;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+            border: 3px solid white;
+        }
+
+        .card.tier1 .slider::-webkit-slider-thumb {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .card.tier2 .slider::-webkit-slider-thumb {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        .card.tier3 .slider::-webkit-slider-thumb {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        .slider::-moz-range-thumb {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 3px solid white;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .income-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .income-box {
+            padding: 15px;
+            border-radius: 12px;
+            background: #f8f9fa;
+            border-left: 4px solid;
+        }
+
+        .card.tier1 .income-box {
+            border-left-color: #4facfe;
+        }
+
+        .card.tier2 .income-box {
+            border-left-color: #43e97b;
+        }
+
+        .card.tier3 .income-box {
+            border-left-color: #fa709a;
+        }
+
+        .income-label {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .income-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .monthly-banner {
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card.tier1 .monthly-banner {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .card.tier2 .monthly-banner {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        .card.tier3 .monthly-banner {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        .monthly-label {
+            color: white;
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.95;
+            font-weight: 600;
+        }
+
+        .monthly-value {
+            color: white;
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .sales-table-section {
+            background: white;
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .sales-table-section h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+            font-size: 2rem;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        thead {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+        }
+
+        th {
+            padding: 18px 15px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 1.05rem;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        tbody tr:hover {
+            background-color: #e3f2fd;
+            transition: background-color 0.3s ease;
+        }
+
+        .sales-number {
+            font-weight: bold;
+            color: #1e3c72;
+            font-size: 1.1rem;
+        }
+
+        .daily-income {
+            color: #2a5298;
+            font-weight: 600;
+        }
+
+        .monthly-income {
+            color: #43e97b;
+            font-weight: bold;
+            font-size: 1.15rem;
+        }
+
+        .highlight-row {
+            background-color: #fff3cd !important;
+            border-left: 4px solid #ffc107;
+        }
+
+        @media (max-width: 768px) {
+            .brand-name {
+                font-size: 2rem;
+            }
+
+            .brand-tagline {
+                font-size: 1rem;
+                letter-spacing: 2px;
+            }
+
+            .branding {
+                padding: 15px 25px;
+            }
+
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .header .price-tag {
+                font-size: 1.4rem;
+            }
+
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+
+            .income-grid {
+                grid-template-columns: 1fr;
+            }
+
+            table {
+                font-size: 0.9rem;
+            }
+
+            th, td {
+                padding: 12px 8px;
+            }
+
+            .monthly-value {
+                font-size: 2rem;
+            }
+        }
+    </style>
+<!-- </head>
+<body> -->
+    <div class="container">
+        <div class="header">
+            <!-- <div class="branding">
+                <div class="brand-name">INDIASTUDENT.COM</div>
+                <div class="brand-tagline">Learn • Earn • Refer</div>
+            </div> -->
+            <h1>📚 Course Sales Income Calculator</h1>
+            <div class="price-tag">💰 ₹5,000 Per Course</div>
+            <p>🗓️ Based on 30-Day Month</p>
+        </div>
+
+        <div class="cards-container">
+            <!-- Tier 1 Card -->
+            <div class="card tier1">
+                <div class="card-header">
+                    <div class="card-title-section">
+                        <h2>Tier 1</h2>
+                        <div class="card-level">Starter Level</div>
+                    </div>
+                    <div class="tier-badge">1</div>
+                </div>
+
+                <div class="slider-container">
+                    <div class="slider-header">
+                        <div class="slider-label">🎯 Daily Sales Goal</div>
+                        <div class="slider-value-display" id="tier1Display">10</div>
+                    </div>
+                    <div class="slider-wrapper">
+                        <input type="range" min="1" max="50" value="10" class="slider" id="tier1Slider">
+                    </div>
+                </div>
+
+                <div class="income-grid">
+                    <div class="income-box">
+                        <div class="income-label">📅 Daily Income</div>
+                        <div class="income-value">₹<span id="tier1Daily">50,000</span></div>
+                    </div>
+                    <div class="income-box">
+                        <div class="income-label">📊 Per Course</div>
+                        <div class="income-value">₹5,000</div>
+                    </div>
+                </div>
+
+                <div class="monthly-banner">
+                    <div class="monthly-label">💎 Monthly Potential</div>
+                    <div class="monthly-value">₹<span id="tier1Monthly">15,00,000</span></div>
+                </div>
+            </div>
+
+            <!-- Tier 2 Card -->
+            <div class="card tier2">
+                <div class="card-header">
+                    <div class="card-title-section">
+                        <h2>Tier 2</h2>
+                        <div class="card-level">Professional Level</div>
+                    </div>
+                    <div class="tier-badge">2</div>
+                </div>
+
+                <div class="slider-container">
+                    <div class="slider-header">
+                        <div class="slider-label">🎯 Daily Sales Goal</div>
+                        <div class="slider-value-display" id="tier2Display">20</div>
+                    </div>
+                    <div class="slider-wrapper">
+                        <input type="range" min="1" max="50" value="20" class="slider" id="tier2Slider">
+                    </div>
+                </div>
+
+                <div class="income-grid">
+                    <div class="income-box">
+                        <div class="income-label">📅 Daily Income</div>
+                        <div class="income-value">₹<span id="tier2Daily">1,00,000</span></div>
+                    </div>
+                    <div class="income-box">
+                        <div class="income-label">📊 Per Course</div>
+                        <div class="income-value">₹5,000</div>
+                    </div>
+                </div>
+
+                <div class="monthly-banner">
+                    <div class="monthly-label">💎 Monthly Potential</div>
+                    <div class="monthly-value">₹<span id="tier2Monthly">30,00,000</span></div>
+                </div>
+            </div>
+
+            <!-- Tier 3 Card -->
+            <div class="card tier3">
+                <div class="card-header">
+                    <div class="card-title-section">
+                        <h2>Tier 3</h2>
+                        <div class="card-level">Expert Level ⭐</div>
+                    </div>
+                    <div class="tier-badge">3</div>
+                </div>
+
+                <div class="slider-container">
+                    <div class="slider-header">
+                        <div class="slider-label">🎯 Daily Sales Goal</div>
+                        <div class="slider-value-display" id="tier3Display">30</div>
+                    </div>
+                    <div class="slider-wrapper">
+                        <input type="range" min="1" max="50" value="30" class="slider" id="tier3Slider">
+                    </div>
+                </div>
+
+                <div class="income-grid">
+                    <div class="income-box">
+                        <div class="income-label">📅 Daily Income</div>
+                        <div class="income-value">₹<span id="tier3Daily">1,50,000</span></div>
+                    </div>
+                    <div class="income-box">
+                        <div class="income-label">📊 Per Course</div>
+                        <div class="income-value">₹5,000</div>
+                    </div>
+                </div>
+
+                <div class="monthly-banner">
+                    <div class="monthly-label">💎 Monthly Potential</div>
+                    <div class="monthly-value">₹<span id="tier3Monthly">45,00,000</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sales Table Section -->
+        <div class="sales-table-section">
+            <h2>📊 Daily Sales Income Table</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Daily Sales</th>
+                            <th>Daily Income</th>
+                            <th>Monthly Income (30 Days)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="salesTableBody">
+                        <!-- Dynamic rows will be inserted here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Constants
+        const PRICE_PER_COURSE = 5000;
+        const DAYS_IN_MONTH = 30;
+
+        // Get slider elements
+        const tier1Slider = document.getElementById('tier1Slider');
+        const tier2Slider = document.getElementById('tier2Slider');
+        const tier3Slider = document.getElementById('tier3Slider');
+
+        // Get display elements
+        const tier1Display = document.getElementById('tier1Display');
+        const tier1Daily = document.getElementById('tier1Daily');
+        const tier1Monthly = document.getElementById('tier1Monthly');
+
+        const tier2Display = document.getElementById('tier2Display');
+        const tier2Daily = document.getElementById('tier2Daily');
+        const tier2Monthly = document.getElementById('tier2Monthly');
+
+        const tier3Display = document.getElementById('tier3Display');
+        const tier3Daily = document.getElementById('tier3Daily');
+        const tier3Monthly = document.getElementById('tier3Monthly');
+
+        // Format number with Indian numbering system
+        function formatIndianNumber(num) {
+            return num.toLocaleString('en-IN');
+        }
+
+        // Update card display
+        function updateCard(sales, displayElement, dailyElement, monthlyElement) {
+            const dailyIncome = sales * PRICE_PER_COURSE;
+            const monthlyIncome = dailyIncome * DAYS_IN_MONTH;
+            
+            displayElement.textContent = sales;
+            dailyElement.textContent = formatIndianNumber(dailyIncome);
+            monthlyElement.textContent = formatIndianNumber(monthlyIncome);
+        }
+
+        // Generate sales table
+        function generateSalesTable() {
+            const tableBody = document.getElementById('salesTableBody');
+            tableBody.innerHTML = '';
+
+            // Generate rows for 1 to 50 sales
+            for (let sales = 1; sales <= 50; sales++) {
+                const dailyIncome = sales * PRICE_PER_COURSE;
+                const monthlyIncome = dailyIncome * DAYS_IN_MONTH;
+
+                const row = document.createElement('tr');
+                
+                // Highlight specific rows (10, 20, 30, 40, 50)
+                if (sales % 10 === 0) {
+                    row.classList.add('highlight-row');
+                }
+
+                row.innerHTML = `
+                    <td class="sales-number">${sales} sales/day</td>
+                    <td class="daily-income">₹${formatIndianNumber(dailyIncome)}</td>
+                    <td class="monthly-income">₹${formatIndianNumber(monthlyIncome)}</td>
+                `;
+                
+                tableBody.appendChild(row);
+            }
+        }
+
+        // Event listeners for sliders
+        tier1Slider.addEventListener('input', (e) => {
+            const sales = parseInt(e.target.value);
+            updateCard(sales, tier1Display, tier1Daily, tier1Monthly);
+        });
+
+        tier2Slider.addEventListener('input', (e) => {
+            const sales = parseInt(e.target.value);
+            updateCard(sales, tier2Display, tier2Daily, tier2Monthly);
+        });
+
+        tier3Slider.addEventListener('input', (e) => {
+            const sales = parseInt(e.target.value);
+            updateCard(sales, tier3Display, tier3Daily, tier3Monthly);
+        });
+
+        // Initialize the sales table on page load
+        generateSalesTable();
+    </script>
+<!-- </body>
+</html> -->

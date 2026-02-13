@@ -1,0 +1,94 @@
+/* Style for the tabs */
+.button-group.filters-button-group {
+  flex-wrap: wrap;
+  padding: 0;
+  margin: 20px 0;
+  list-style: none;
+  display: flex;
+  gap: 10px;
+}
+
+.button-group.filters-button-group li {
+  margin: 5px 0;
+}
+
+.button-group.filters-button-group li a {
+  display: block;
+  padding: 8px 15px;
+  color: #333;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+}
+
+.button-group.filters-button-group li.active a,
+.button-group.filters-button-group li a.active {
+  color: #007bff;
+  border-color: #007bff;
+  font-weight: 500;
+}
+
+.button-group.filters-button-group li a:hover {
+  color: #0056b3;
+  border-color: #0056b3;
+}
+
+/* Style for course items */
+.courses > div {
+  transition: all 0.3s ease;
+  margin-bottom: 30px;
+}
+
+/* Hide/show courses based on category */
+.courses > div.hidden {
+  display: none !important;
+}
+
+/* Load more button */
+.load-more {
+  display: inline-block;
+  padding: 10px 30px;
+  /* background: #007bff; */
+  color: #fff;
+  border-radius: 30px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border: 2px solid #007bff;
+  cursor: pointer;
+}
+
+.load-more:hover {
+  background: transparent;
+  color: #007bff;
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+  .button-group.filters-button-group {
+    justify-content: center;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .button-group.filters-button-group li {
+    margin: 5px 3px;
+    flex-shrink: 0;
+  }
+  
+  .button-group.filters-button-group li a {
+    padding: 6px 12px;
+    font-size: 14px;
+  }
+}
+.course-card_wrapper{
+  /* border: 1px solid #d7d7d7; */
+}
+.listerName  .popup{
+  display: flex;
+  justify-content: center;
+}
+.listerName  .fas.fa-play{
+  margin: 0px;
+}

@@ -1,0 +1,173 @@
+<div style="display: flex;justify-content: center;padding-top: 10px;">
+  <img src="../../../assets/images/logo.png" style="height: 50px;"/>
+</div>
+<div class="container mt-2">
+  <div class="card shadow-lg" style="max-width: 500px; margin: 0 auto;">
+    <div class="card-header bg-primary text-white">
+      <h2 class="card-title mb-0" *ngIf="!showSignBtn">
+        <i class="fas fa-box-open me-2"></i>Subscribe: {{ packageType | titlecase }}
+      </h2>
+      <h2 class="card-title mb-0" *ngIf="showSignBtn">
+        <i class="fas fa-user-plus me-2"></i>Create Your Free Account
+        <!-- <i class="fas fa-box-open me-2"></i>Buy Package: {{ packageType | titlecase }} -->
+      </h2>
+    </div>
+
+    <div class="card-body">
+
+      <form [formGroup]="registrationForm">
+
+
+        <!-- Registration Form (shown if no promo code or invalid promo code) -->
+        <div *ngIf="showRegistrationForm" class="mb-4">
+          <h5 class="mb-3" *ngIf="!showSignBtn"><i class="fas fa-user-plus me-2"></i>Create Account</h5>
+
+          <div class="form-group mb-3">
+            <label class="form-label">Name</label>
+            <input type="text" class="form-control" formControlName="username"
+              [class.is-invalid]="registrationForm.get('username')?.invalid && registrationForm.get('username')?.touched">
+            <div *ngIf="registrationForm.get('username')?.invalid && registrationForm.get('username')?.touched"
+              class="invalid-feedback">
+              Name is required
+            </div>
+          </div>
+
+
+          <div class="form-group mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" #emailInput class="form-control" formControlName="email"
+              [class.is-invalid]="registrationForm.get('email')?.invalid && registrationForm.get('email')?.touched">
+            <div *ngIf="registrationForm.get('email')?.errors?.['required'] && registrationForm.get('email')?.touched"
+              class="invalid-feedback">
+              Email is required
+            </div>
+            <div *ngIf="registrationForm.get('email')?.errors?.['email'] && registrationForm.get('email')?.touched"
+              class="invalid-feedback">
+              Please enter a valid email
+            </div>
+            <div class="mb-3" *ngIf="isEmailExist" style="color: red;">
+              This Email is Already Exist
+            </div>
+          </div>
+
+
+          <div class="form-group mb-3">
+            <label class="form-label">Phone Number</label>
+            <div class="input-group">
+            <select class="form-select" style="max-width: 100px;font-size: 14px;" >
+              <option value="+91" selected>+91 (IN)</option>
+              <option value="+1">+1 (US)</option>
+              <option value="+44">+44 (UK)</option>
+              <option value="+61">+61 (AU)</option>
+              <option value="+65">+65 (SG)</option>
+            </select>
+            <input type="text" class="form-control" formControlName="phone" maxlength="10"
+              onkeypress="return event.charCode >= 48 && event.charCode <= 57"
+              [class.is-invalid]="(registrationForm.get('phone')?.invalid && registrationForm.get('phone')?.touched) || (registrationForm.get('phone')?.value?.length!=10 && registrationForm.get('phone')?.touched) ">
+
+              <div *ngIf="registrationForm.get('phone')?.errors?.['required'] && registrationForm.get('phone')?.touched"
+                class="invalid-feedback">
+                Phone number is required
+              </div>
+
+              <div
+                *ngIf="registrationForm.get('phone')?.errors?.['pattern'] && registrationForm.get('phone')?.touched || (registrationForm.get('phone')?.value?.length!=10 && registrationForm.get('phone')?.touched) "
+                class="invalid-feedback">
+                Please enter a valid 10-digit Phone number
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group mb-3 position-relative">
+            <label class="form-label">Password</label>
+            <input [type]="showPassword ? 'text' : 'password'" 
+                  class="form-control" 
+                  formControlName="password"
+                  [class.is-invalid]="registrationForm.get('password')?.invalid && registrationForm.get('password')?.touched">
+
+            <!-- Eye Icon -->
+            <span class="position-absolute" 
+                  style="right: 10px; top: 38px; cursor: pointer;" 
+                  (click)="togglePassword()">
+              <i class="fa" [ngClass]="showPassword ? 'fa-eye-slash' : 'fa-eye'"></i>
+            </span>
+
+            <!-- Error Messages -->
+            <div *ngIf="registrationForm.get('password')?.errors?.['required'] && registrationForm.get('password')?.touched"
+                class="invalid-feedback">
+              Password is required
+            </div>
+            <div *ngIf="registrationForm.get('password')?.errors?.['minlength'] && registrationForm.get('password')?.touched"
+                class="invalid-feedback">
+              Password must be at least 6 characters
+            </div>
+          </div>
+
+          <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" formControlName="acceptTerms" id="acceptTerms"
+              style="margin-right: 10px;">
+            <label class="form-check-label" for="acceptTerms" style="line-height: 30px;">
+              I accept the terms and conditions
+            </label>
+            <div *ngIf="registrationForm.get('acceptTerms')?.invalid && registrationForm.get('acceptTerms')?.touched"
+              class="invalid-feedback d-block">
+              You must accept the terms and conditions
+            </div>
+          </div>
+        </div>
+ </form>
+        <!-- Pricing Details -->
+        <div class="pricing-details mb-4">
+
+          <!-- Promo Code Section ! -->
+          <div class="form-group mb-4" style="display: none;" >
+            <label class="form-label fw-bold text-muted">
+              <i class="fas fa-tag me-2"></i>Promo Code
+            </label>
+            <input class="form-control form-control-lg bg-light" [(ngModel)]="promoCode"
+              (blur)="applyPromoCode($event)">
+            <small class="text-muted">Your promotional code is applied</small>
+
+            <div *ngIf="referrerName" class="mt-2 text-success">
+              <i class="fas fa-user me-2"></i>Referred by: {{ referrerName }}
+            </div>
+
+            <div *ngIf="promoCodeError" class="mt-2 text-danger">
+              <i class="fas fa-exclamation-circle me-2"></i>{{ promoCodeError }}
+            </div>
+
+            <div *ngIf="isLoading" class="mt-2">
+              <div class="spinner-border spinner-border-sm text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+              </div>
+              <span class="ms-2">Validating promo code...</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Proceed to Payment Button -->
+        <button class="btn btn-primary btn-lg w-100 py-3 bp-m-v" (click)="register($event)"
+          [disabled]="!paymentProcessing || isEmailExist">
+          Signup Now
+        </button>
+      <!-- </form> -->
+    </div>
+
+  </div>
+</div>
+
+<style>
+  @media (max-width: 970px) {
+    .bp-m-v{
+          position: fixed;
+      bottom: 0px;
+      left: 0;
+      z-index: 999;
+    }
+    .btn.disabled, .btn:disabled, fieldset:disabled .btn{
+          opacity: 1;
+        background-color: #8cb8f9;
+
+    }
+  }
+</style>

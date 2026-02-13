@@ -1,0 +1,168 @@
+
+<section id="Section-about" *ngIf="!hidden && section === 'courseSection'">
+  <div class="main-slider main-slider-b">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-6">
+          <div class="banner_image_wrapepr">
+            <img
+              src="../../../assets/images/hero2.png"
+              alt="Girl Image"
+            />
+            <div class="banner_content">
+              <div class="content content1">
+                <img
+                  src="../../../assets/images/course1.png"
+                  class=""
+                  alt="..."
+                />
+              </div>
+              <div class="content content2">
+                <img
+                  src="../../../assets/images/course2.png"
+                  class=""
+                  alt="..."
+                />
+              </div>
+              <div class="content content3">
+                <img
+                  src="../../../assets/images/course3.png"
+                  class=""
+                  alt="..."
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="left_side_content">
+            <div class="title">
+              <h1>Our Courses</h1>
+            </div>
+            <div class="paragraph">
+              <p>Unleash Your Potential with Our Inspiring Online Courses.</p>
+            </div>
+            <div class="banner_search mt-3">
+              <!-- <a routerLink="/signup"  class="load-more loadmore_next" *ngIf="!showSignBtn">Join Now</a> -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="bg-img-area"></div>
+
+
+
+<section class="list_item_section instructor_courses" *ngIf="section === 'courseSection'">
+  <div class="container p-0">
+    <div class="title text-center">
+      <h1 class="fw-bold position-relative" style="font-size: 60px; margin-bottom: 20px !important;">
+        <span class=" Idp_courses">India Student</span>
+        <span class="main_title" style="color: #de7027;"> Courses </span>
+      </h1>
+    </div>
+    <div class="row m-0 courses" id="ourHolder">
+
+      <h2>Education / Courses / Institute</h2>
+  
+      <div class="col-12 col-md-6 col-lg-3 sort_38" *ngFor="let course of courses; let i = index">
+         <!-- {{getImageName(course.detailUrl)}}-- -->
+        <div class="course-card_wrapper master-class-card">
+          <div class="card-inner">
+              <div class="card-wrapper" [routerLink]="['/details', course.detailUrl]">
+                <div class="card-image">
+                <img
+                  [src]="'./../../../assets/images/course/' + getImageName(course.detailUrl)"
+                  alt="img"
+                  style="height:149px; width:100%"
+                />
+                </div>
+                <div class="card-content">
+                  <div class="listingInfo">
+                    <h4 class="course_name">
+                        {{course.title}} 
+                    </h4>
+                    <h5 class="course_trainer">
+                      <i class="fa fa-user"></i>   
+                        {{course?.instructorName || 'Ramkumar'}}
+                    </h5>
+                    <h6 class="course_hours">
+                      <i class="fa fa-clock"></i>     
+                        {{course?.hours || '10'}} Hours
+                    </h6>
+                   
+                  </div>
+                </div>
+
+              </div>
+              <!-- </a
+            > -->
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+<style>
+  .card-wrapper{
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+  }
+
+.card-wrapper:hover {
+  transform: scale(1.05);
+  box-shadow: 0 14px 38px rgba(0,0,0,0.18);
+}
+</style>
+
+<!-- Add Font Awesome CDN in your head section -->
+<div style="width: 70%; margin-left: 15%;">
+ 
+  <div *ngIf="section === 'whatIsFamilyPack'">
+    <app-premium></app-premium>
+  
+  </div>
+   <br/><br/><br/><br/><br/><br/><br/><br/>
+  <div *ngIf="section === 'whatIsPromoCode'">
+    <h2><i class="fas fa-tag"></i> What is PromoCode</h2>
+    <p>INDIASTUDENT.COM Provides PromoCode ( Affiliate Code ) on Each New FamilyPack Subscription.</p>
+    <p>PromoCode Can Be Benefited Two Ways</p>
+    <p>FamilyPack Subscriber( Course Buyer ) will Get Massive Discount upto 15%-27%</p>
+    <p>PromoCode Holder (Promoter) will Get Massive Commission upto 35%-70%</p>
+    <a routerLink="/signup"  class="load-more loadmore_next">Join Now</a>
+    <br>
+    <br>
+  </div>
+  
+  <div *ngIf="section === 'howToEarnMoney'">
+    <h2><i class="fas fa-money-bill-wave"></i> How to Earn Money</h2>
+    <p>Step 1 :Buy FamilyPack Bundle Courses</p>
+    <p>Step 2 :Learn Skills from 36 Bundle Courses which are best Suitable for YOU</p>
+    <p>Step 3 : Indiastudent guides via zoom about freelance works, mobile marketing, domain real estate, startup setups around online money earning opportunities</p>
+    <p>Step 4 : You will get PromoCode on your FamilyPack Subscription</p>
+    <p>Step 5 : Indiastudent guides via zoom how to Promote your PromoCode</p>
+    <p>Step 6 : You follow guidance and Promote your Code</p>
+    <p>Step 7 : You will Get Commissions on successful Subscriptions</p>
+    <a routerLink="/signup"  class="load-more loadmore_next">Join Now</a>
+<br>
+<br>
+  </div>
+  
+  <div *ngIf="section === 'whatIsFreelancing'">
+    <h2><i class="fas fa-laptop-code"></i> What is Freelancing</h2>
+    <p>Freelancing means working independently and offering services to clients without long-term contracts. Freelancers have the freedom to choose their projects, set their own schedules, and work with multiple clients simultaneously.</p>
+    <p>This flexible work arrangement allows professionals to build diverse portfolios, develop various skills, and maintain better work-life balance while being responsible for their own business development and client management.</p>
+  </div>
+</div>
+
+<style>
+.fas {
+  margin-right: 10px;
+  color: #4a6ee0;
+  font-size: 1.2em;
+}
+
+</style>

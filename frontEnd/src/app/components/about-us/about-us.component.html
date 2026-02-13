@@ -1,0 +1,125 @@
+<script type="text/javascript" src="//ajax.googleapis.com/ajax/libs/jquery/1.10.1/jquery.min.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function() {
+            $("#opt_level").on('change', function() {
+                var country = $(this).val();
+                if (country) {
+                    $.ajax({
+                        type: 'POST',
+                        url: 'https://india-student.com//home/selectCountry',
+                        data: {
+                            country_name: '' + country + ''
+                        },
+                        success: function(htmlresponse) {
+                            document.location.reload(true);
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+    <script type="text/javascript">
+        $(document).ready(function() {
+            $("#opt_level_mobile").on('change', function() {
+                var country = $(this).val();
+                if (country) {
+                    $.ajax({
+                        type: 'POST',
+                        url: 'https://india-student.com//home/selectCountry',
+                        data: {
+                            country_name: '' + country + ''
+                        },
+                        success: function(htmlresponse) {
+                            document.location.reload(true);
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+
+<section id="whyus">
+    <div class="container ">
+        <h1 class="text-center mt-5 aboutus-heading" style="color:#14053E;"> <b>About Us</b> </h1>
+        <p class="text-center mb-5 fs-2" style="color:#14053E;">Learning INDIA | Earning INDIA</p>
+        <!--mob area start-->
+</div>
+</section>    
+
+    <header class="bg-primary text-white py-4">
+        <div class="container text-center">
+            <h1>Welcome to India Student Company!</h1>
+            <p class="lead">Your premier destination for transformative learning experiences!</p>
+        </div>
+    </header>
+<!-- 
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <p>We empower students and professionals across India with cutting-edge courses designed to fuel personal growth, career advancement, and entrepreneurial success. Our mission is to bridge the gap between ambition and expertise by delivering practical, industry-relevant education accessible to all.</p>
+                </div>
+            </div>
+        </div>
+    </section> -->
+
+    <section class="bg-light py-5">
+        <div class="container">
+            <h2 class="text-center mb-4">Why Choose Us?</h2>
+            <div class="row">
+                <div class="col-md-12 col-lg-12 mb-12">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <p>We are A team from Educational background&  our CEO has 24 years of experience  in the internet businesses with  running couple trending websites like cheapsms.com, tolet.com, brandindia.com including indiastudent.com, we picked trending courses for improving skills for earning different domains knowledge and earning money using the acquired knowledge
+the courses useful for</p>
+<p>kids to improve entrepreneurial  knowledge and start companies in additions to earn money</p>
+<p>students to improve entrepreneurial  knowledge and earning money opportunities</p>
+<p>housewives to improve digital skills and working home opportunities</p>
+<p>employee can learn add addition income source
+<p>Entire family can learn digital skills start home businesses, startups, work from home opportunities, passive/active income sources.</p>
+                            <!-- <h5 class="card-title">Diverse Course Catalog</h5>
+                            <p class="card-text">Explore six dynamic domains:</p> -->
+                            <!-- <ul class="list-unstyled">
+                                <li>📈 <strong>Marketing & Business Growth:</strong> Master digital strategies, branding, and scaling ventures.</li>
+                                <li>🚀 <strong>Career & Professional Skills:</strong> Excel in leadership, communication, and workplace success.</li>
+                                <li>🎨 <strong>Creative & Visual Arts:</strong> Unleash creativity in design, photography, and multimedia.</li>
+                                <li>💰 <strong>Finance & Investing:</strong> Build wealth with courses in stocks, personal finance, and fintech.</li>
+                                <li>🌿 <strong>Health & Lifestyle:</strong> Prioritize well-being with nutrition, mental health, and fitness programs.</li>
+                                <li>💻 <strong>Programming & Web Development:</strong> Code your future with full-stack, AI, and app development.</li>
+                            </ul> -->
+                        </div>
+                    </div>
+                </div>
+                <!-- <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">Expert Instructors</h5>
+                            <p class="card-text">Learn from industry veterans and academic leaders.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">Flexible Learning</h5>
+                            <p class="card-text">Self-paced modules, live sessions, and lifetime access.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">Community-Driven</h5>
+                            <p class="card-text">Network with peers and mentors in our exclusive forums.</p>
+                        </div>
+                    </div>
+                </div> -->
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 bg-primary text-white">
+        <div class="container text-center">
+            <h2>Join along with Thousands of Learners & Earners</h2>
+        </div>
+    </section>

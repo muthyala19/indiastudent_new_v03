@@ -1,0 +1,235 @@
+<div class="container-fluid mt-4">
+  <div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+      <div class="d-flex justify-content-between align-items-center">
+        <h3 class="mb-0">User Commissions Management</h3>
+      </div>
+    </div>
+    <div class="card-body">
+
+      <!-- User Selection and Search -->
+      <div class="row mb-4">
+        <div class="col-md-5">
+          <div class="form-group">
+            <label for="userSelect" class="form-label">Select User</label>
+            <select id="userSelect" class="form-select" (change)="onUserChange($any($event.target).value)">
+              <option value="">All Users</option>
+              <option *ngFor="let user of users" [value]="user.id">
+                {{ user.name }} (ID: {{ user.id }})
+              </option>
+            </select>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="input-group">
+            <label for="userSelect" class="form-label">Search</label>
+            <input matInput (keyup)="applyFilter($event)" placeholder="Search commissions..." class="form-control">
+            <span class="input-group-text">
+              <i class="fas fa-search"></i>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Commission Summary Cards -->
+      <!-- <div class="row mb-4">
+        <div class="col-md-4">
+          <div class="card text-white bg-info mb-3">
+            <div class="card-body">
+              <h5 class="card-title">Total Commission</h5>
+              <h2 class="card-text">${{totalCommission | number:'1.0-0'}}</h2>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card text-white bg-success mb-3">
+            <div class="card-body">
+              <h5 class="card-title">Paid Commission</h5>
+              <h2 class="card-text">${{paidCommission | number:'1.0-0'}}</h2>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card text-white bg-warning mb-3">
+            <div class="card-body">
+              <h5 class="card-title">Pending Commission</h5>
+              <h2 class="card-text">${{pendingCommission | number:'1.0-0'}}</h2>
+            </div>
+          </div>
+        </div>
+      </div> -->
+
+      <!-- Commissions Table -->
+      <div class="table-responsive">
+        <table mat-table [dataSource]="dataSource" class="mat-elevation-z8" matSort>
+
+          <!-- ID Column -->
+          <ng-container matColumnDef="id">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>ID</th>
+            <td mat-cell *matCellDef="let commission">
+              <code>{{ commission.id }}</code>
+            </td>
+          </ng-container>
+
+          <!-- User ID Column -->
+          <ng-container matColumnDef="user_id">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>User ID</th>
+            <td mat-cell *matCellDef="let commission">{{ commission.user_id }}</td>
+          </ng-container>
+
+          <!-- User Name Column -->
+          <ng-container matColumnDef="user_name">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>User Name (Sold By)</th>
+            <td mat-cell *matCellDef="let commission">{{ commission.user_name }}</td>
+          </ng-container>
+
+          <!-- Refer Name Column -->
+          <ng-container matColumnDef="referName">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Purchased by</th>
+            <td mat-cell *matCellDef="let commission">{{ commission.referName }}</td>
+          </ng-container>
+
+          <!-- Date Column -->
+          <ng-container matColumnDef="date">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Date</th>
+            <td mat-cell *matCellDef="let commission">
+              {{ commission.date | date:'mediumDate' }}
+            </td>
+          </ng-container>
+
+          <!-- Commission Column -->
+          <ng-container matColumnDef="commission">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Commission</th>
+            <td mat-cell *matCellDef="let commission">
+              <strong class="text-primary">₹{{ commission.commission}}</strong>
+            </td>
+          </ng-container>
+
+          <!-- Settlement Column -->
+          <ng-container matColumnDef="settlement">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Settlement</th>
+            <td mat-cell *matCellDef="let commission">
+              <span class="badge" [ngClass]="commission.settlement === 'done' ? 'bg-success' : 'bg-warning'">
+                {{ commission.settlement }}
+              </span>
+            </td>
+          </ng-container>
+
+          <!-- Actions Column -->
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef class="text-center">Actions</th>
+            <td mat-cell *matCellDef="let commission" class="text-center">
+              <button *ngIf="commission.settlement === 'pending'" mat-raised-button color="primary" class="btn-sm"
+                (click)="openPaymentModal(commission)">
+                <i class="fas fa-paper-plane me-1"></i> Settle
+              </button>
+              <span *ngIf="commission.settlement === 'done'" class="text-muted">
+                Completed
+              </span>
+            </td>
+          </ng-container>
+
+          <!-- Header & Row -->
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+          <!-- No data row -->
+          <tr class="mat-row" *ngIf="dataSource.filteredData.length === 0">
+            <td class="mat-cell text-center text-muted py-4" [attr.colspan]="displayedColumns.length">
+              No commissions found.
+            </td>
+          </tr>
+        </table>
+
+      </div>
+
+      <!-- Pagination -->
+      <mat-paginator [pageSizeOptions]="[5, 10, 25, 50]" showFirstLastButtons class="mt-3"></mat-paginator>
+    </div>
+  </div>
+</div>
+
+<!-- Payment Modal -->
+<div class="modal fade" [class.show]="showPaymentModal" [style.display]="showPaymentModal ? 'block' : 'none'">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title">Send Commission Payment</h5>
+        <button type="button" class="btn-close btn-close-white" (click)="closePaymentModal()"></button>
+      </div>
+      <div class="modal-body">
+        <div *ngIf="selectedCommission && userAccount">
+          <!-- Commission Details -->
+          <div class="row mb-4">
+            <div class="col-md-6">
+              <h6>Commission Details</h6>
+              <p><strong>Referred Candidate:</strong> {{ selectedCommission.referredUserName }}</p>
+              <p><strong>Position:</strong> {{ selectedCommission.position }}</p>
+              <p><strong>Commission Amount:</strong> ${{ selectedCommission.commissionAmount | number:'1.2-2' }}</p>
+            </div>
+            <div class="col-md-6">
+              <h6>User Account Details</h6>
+              <p><strong>User:</strong> {{ userAccount.userName }}</p>
+              <p><strong>Email:</strong> {{ userAccount.email }}</p>
+              <p><strong>Payment Method:</strong> {{ userAccount.paymentMethod }}</p>
+
+              <div *ngIf="userAccount.bankAccount">
+                <strong>Bank Account:</strong> {{ userAccount.bankAccount }}
+              </div>
+              <div *ngIf="userAccount.paypalEmail">
+                <strong>PayPal:</strong> {{ userAccount.paypalEmail }}
+              </div>
+              <div *ngIf="userAccount.upiId">
+                <strong>UPI ID:</strong> {{ userAccount.upiId }}
+              </div>
+            </div>
+          </div>
+
+          <!-- Payment Form -->
+          <form [formGroup]="paymentForm">
+            <div class="row">
+              <div class="col-md-6">
+                <div class="form-group mb-3">
+                  <label class="form-label">Amount to Pay ($)</label>
+                  <input type="number" class="form-control" formControlName="amount"
+                    [class.is-invalid]="paymentForm.get('amount')?.invalid && paymentForm.get('amount')?.touched">
+                  <div *ngIf="paymentForm.get('amount')?.invalid && paymentForm.get('amount')?.touched"
+                    class="invalid-feedback">
+                    Valid amount is required
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group mb-3">
+                  <label class="form-label">Payment Method</label>
+                  <select class="form-select" formControlName="paymentMethod">
+                    <option value="">Select method</option>
+                    <option value="Bank Transfer">Bank Transfer</option>
+                    <option value="PayPal">PayPal</option>
+                    <option value="UPI">UPI</option>
+                    <option value="Crypto">Crypto</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group mb-3">
+              <label class="form-label">Notes (Optional)</label>
+              <textarea class="form-control" formControlName="notes" rows="3"
+                placeholder="Any additional notes for this payment..."></textarea>
+            </div>
+          </form>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="closePaymentModal()">Cancel</button>
+        <button type="button" class="btn btn-primary" (click)="processPayment()" [disabled]="!paymentForm.valid">
+          <i class="fas fa-check me-1"></i> Process Payment
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Backdrop -->
+<div class="modal-backdrop fade show" *ngIf="showPaymentModal"></div>

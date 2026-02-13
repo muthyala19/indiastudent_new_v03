@@ -1,0 +1,124 @@
+#testimonies-banner .iconimgs {
+    height: 70px;
+    width: 70px
+}
+
+#testimonies-banner {
+    padding-top: 150px;
+    padding-bottom: 80px!important
+}
+
+#testimonies-banner .testi-heading {
+    font-size: 90px;
+    font-weight: 700
+}
+
+.line-immg {
+    position: relative;
+    top: -78px;
+    z-index: -1
+}
+
+#testimonies-card {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-bottom: 50px
+}
+
+#testimonies-card .testi-card {
+    border: 1px solid #11142D;
+    border-radius: 40px;
+    position: relative
+}
+
+#testimonies-card .testi-img {
+    border-radius: 40px;
+    padding: 14px
+}
+
+#testimonies-card .fa-quote-left {
+    font-size: 55px;
+    top: -30px;
+    position: absolute
+}
+
+#testimonies-card .test-btn {
+    transform: translateY(34px);
+    background-color: #11142D;
+    color: #fff;
+    border-radius: 30px;
+    padding: 10px 30px;
+    transition: .5s
+}
+
+#testimonies-card .testi-header {
+    border: none
+}
+
+#testimonies-card #more {
+    display: none
+}
+
+#testimonies-card .card-block {
+    padding-top: 60px
+}
+
+#testimonies-card .testi-card:hover {
+    border-radius: 40px;
+    box-shadow: rgb(14 30 37 / .12) 0 2px 4px 0,rgb(14 30 37 / .32) 0 2px 16px 0
+}
+
+@media (max-width: 991px) {
+    .bnner-roww {
+        padding:0
+    }
+
+    .starimgg {
+        display: none!important
+    }
+
+    .line-immg {
+        display: none
+    }
+
+    .bg-review-img {
+        background-image: url(../images/testmonies.png);
+        background-repeat: no-repeat;
+        background-position: bottom;
+        background-position: 1px 33px
+    }
+
+    #testimonies-banner {
+        padding-top: 84px;
+        padding-bottom: 0px!important
+    }
+
+    #testimonies-banner .testi-heading {
+        font-size: 42px;
+        font-weight: 700
+    }
+}
+
+@media (max-width: 767px) {
+    #testimonies-banner .iconimgs {
+        height:30px;
+        width: 30px
+    }
+
+    #testimonies-banner {
+        padding-top: 90px;
+        padding-bottom: 0px!important
+    }
+
+    #testimonies-banner .testi-heading {
+        font-size: 21px;
+        font-weight: 700
+    }
+
+    .bg-review-img {
+        background-image: url(../images/testmonies.png);
+        background-repeat: no-repeat;
+        background-position: bottom;
+        background-position: 1px 20px
+    }
+}

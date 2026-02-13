@@ -1,0 +1,135 @@
+<div class="container-fluid mt-4">
+  <div class="card shadow-sm">
+    <div class="card-header bg-dark text-white">
+      <div class="d-flex justify-content-between align-items-center">
+        <h3 class="mb-0">Admin Transactions Dashboard</h3>
+        <button class="btn btn-outline-light btn-sm" (click)="exportTransactions()">
+          <i class="fas fa-download me-1"></i> Export
+        </button>
+      </div>
+    </div>
+    <div class="card-body" *ngIf="tableData.length>0">
+      
+      <!-- Statistics Cards -->
+      <!-- <div class="row mb-4">
+        <div class="col-md-4">
+          <div class="card text-white bg-success mb-3">
+            <div class="card-body">
+              <h5 class="card-title">Total Revenue</h5>
+              <h2 class="card-text">${{totalRevenue | number:'1.2-2'}}</h2>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card text-white bg-warning mb-3">
+            <div class="card-body">
+              <h5 class="card-title">Pending Transactions</h5>
+              <h2 class="card-text">{{pendingTransactions}}</h2>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card text-white bg-danger mb-3">
+            <div class="card-body">
+              <h5 class="card-title">Failed Transactions</h5>
+              <h2 class="card-text">{{failedTransactions}}</h2>
+            </div>
+          </div>
+        </div>
+      </div> -->
+
+      <!-- Filters and Search -->
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <div class="input-group">
+            <input 
+              matInput 
+              (keyup)="applyFilter($event)" 
+              placeholder="Search transactions..." 
+              class="form-control"
+            >
+            <span class="input-group-text">
+              <i class="fas fa-search"></i>
+            </span>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="d-flex gap-2 justify-content-end">
+            <select class="form-select form-select-sm" style="width: 150px;">
+              <option value="">All Status</option>
+              <option value="completed">Completed</option>
+              <option value="pending">Pending</option>
+              <option value="failed">Failed</option>
+            </select>
+            <select class="form-select form-select-sm" style="width: 150px;">
+              <option value="">All Types</option>
+              <option value="payment">Payment</option>
+              <option value="refund">Refund</option>
+              <option value="commission">Commission</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Transactions Table -->
+      <div class="table-responsive">
+        <table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+
+  <!-- ID Column -->
+  <ng-container matColumnDef="id">
+    <th mat-header-cell *matHeaderCellDef> ID </th>
+    <td mat-cell *matCellDef="let element"> {{element.id}} </td>
+  </ng-container>
+
+  <!-- Transaction ID Column -->
+  <ng-container matColumnDef="transaction_id">
+    <th mat-header-cell *matHeaderCellDef> Transaction ID </th>
+    <td mat-cell *matCellDef="let element"> {{element.transaction_id}} </td>
+  </ng-container>
+
+  <!-- Status Column -->
+  <ng-container matColumnDef="amount">
+    <th mat-header-cell *matHeaderCellDef> Amount </th>
+    <td mat-cell *matCellDef="let element"> {{element.amount}} </td>
+  </ng-container>
+
+  <!-- Status Column -->
+  <ng-container matColumnDef="status">
+    <th mat-header-cell *matHeaderCellDef> Status </th>
+    <td mat-cell *matCellDef="let element"> {{element.status}} </td>
+  </ng-container>
+
+  <!-- User Name Column -->
+  <ng-container matColumnDef="user_name">
+    <th mat-header-cell *matHeaderCellDef> User Name </th>
+    <td mat-cell *matCellDef="let element"> {{element.user_name}} </td>
+  </ng-container>
+
+  <!-- User ID Column -->
+  <ng-container matColumnDef="user_id">
+    <th mat-header-cell *matHeaderCellDef> User ID </th>
+    <td mat-cell *matCellDef="let element"> {{element.user_id}} </td>
+  </ng-container>
+
+  <!-- Date Column -->
+  <ng-container matColumnDef="date">
+    <th mat-header-cell *matHeaderCellDef> Date </th>
+    <td mat-cell *matCellDef="let element"> {{element.date}} </td>
+  </ng-container>
+
+  <!-- Render header & rows -->
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+</table>
+
+      </div>
+
+      <!-- Pagination -->
+      <mat-paginator 
+        [pageSizeOptions]="[10, 25, 50, 100]" 
+        showFirstLastButtons 
+        class="mt-3"
+      ></mat-paginator>
+    </div>
+  </div>
+</div>

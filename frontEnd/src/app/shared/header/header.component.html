@@ -1,0 +1,248 @@
+<header class="header fixed-header">
+  <div id="theme-menu-one" class="main-header-area pl-100 pr-100 pt-20 pb-15">
+    <div class="container">
+      <div class="row align-items-center justify-content-between">
+        <div class="col-xl-2 col-lg-2 col-8 nm-view">
+          <div class="logo d-lg-none" *ngIf="!isLogin && !showSignBtn" style="display: flex;">
+            <a routerLink="/home">
+              <img src="../assets/images/logo001.png" class="header-logo" alt="" >
+              <!-- style="height: 50px; width: auto;" -->
+            </a>
+            <!-- <div style="background-image: url('../assets/images/gov-login-img.png');"></div> -->
+            <img style="width: 100px; margin-left: 10px; display: inline-block;" src="../assets/images/gov-login-img.png" class="header-logo" alt="">
+          </div>
+          <div class="logo mv-d-n" *ngIf="!isLogin && !showSignBtn"  style="display: flex;">
+            <a routerLink="/home">
+              <img src="../assets/images/logo001.png" class="header-logo" alt="" style="max-width: 200px;">
+            </a>
+            <img style="width: 100px; margin-left: 10px; display: inline-block;" src="../assets/images/gov-login-img.png" class="header-logo" alt="">
+          </div>
+          <div class="logo d-lg-none" *ngIf="!isLogin && showSignBtn"  style="display: flex;">
+            <!-- <a routerLink="/home"> -->
+            <img src="../assets/images/logo001.png" class="header-logo" alt="" style="height: 50px; width: auto;">
+            <img style="width: 100px; margin-left: 10px; display: inline-block;" src="../assets/images/gov-login-img.png" class="header-logo" alt="">
+            <!-- </a> -->
+          </div>
+          <div class="logo mv-d-n" *ngIf="!isLogin && showSignBtn">
+            <!-- <a routerLink="/home"> -->
+            <img src="../assets/images/logo001.png" class="header-logo" alt="" style="max-width: 200px;">
+            <!-- </a> -->
+          </div>
+
+          <div class="logo d-lg-none nm-view" *ngIf="isLogin" style="height: 62px;">
+            <a>
+              <img src="../assets/images/logo001.png" class="header-logo" alt="" style="max-width: 200px; width: 74%;">
+            </a>
+          </div>
+        </div>
+ 
+
+        <div class="col-xl-7 col-lg-7 col-12 d-none d-lg-block" *ngIf="isLogin">
+          <nav class="main-menu navbar navbar-expand-lg" style="justify-content: right;">
+            <div class="nav-container">
+              <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <div style="width: 100%; color: white; font-size: 25px; text-align: left; min-width: 300px;">
+                  User Dashboard
+                </div>
+                <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" (click)="logout()" routerLinkActive="active"> Logout </a>
+                  </li>
+                  <li class="nav-item dropdown" id="_userDropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
+                      data-bs-toggle="dropdown" aria-expanded="false" (click)="showUserDetails()">
+                      <i class="fas fa-user-circle" id="_i" style="font-size: 24px;"></i>
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown"
+                      style="display: block; right: 0px;" *ngIf="_showUserDetails">
+                      <div class="px-4 py-3" style="min-width: 300px;">
+                        <div class="text-center mb-3">
+                          <img src="../../../assets/images/avatar.png" alt="User" class="rounded-circle"
+                            style="width: 80px; height: 80px; object-fit: cover;">
+                        </div>
+                        <div class="text-center">
+                          <h4 class="mb-1">{{userName}}</h4>
+                          <br>
+                          <p class="text mb-1">Referred By: {{referred_by}}</p>
+                          <br>
+                          <h3 class="mb-1">Login Details:</h3>
+                          <p class="text mb-1">Email: {{email}}</p>
+                          <p class="text mb-1">Password: ******</p>
+                          <!-- <p class="text-muted small">
+                    <i class="fas fa-map-marker-alt"></i> INDIA
+                  </p> -->
+                          <button (click)="open();showUserDetails()"
+                            style="cursor: pointer; z-index: 99999 !important;">Reset Password</button>
+                        </div>
+                      </div>
+                      <div class="dropdown-divider"></div>
+                      <a class="dropdown-item" (click)="logout()" style="cursor: pointer;">
+                        <i class="fas fa-sign-out-alt me-2"></i> Logout
+                      </a>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </nav>
+        </div>
+        <div class="col-xl-7 col-lg-7 col-12 d-none d-lg-block" *ngIf="(!isLogin && !showSignBtn) || referralCodeUser">
+          <nav class="main-menu navbar navbar-expand-lg" style="justify-content: right;">
+            <div class="nav-container">
+              <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" routerLink="/home" routerLinkActive="active"> Home </a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" routerLink="/courses" routerLinkActive="active"> Courses </a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" [routerLink]="['/family-pack']"> Family Pack </a>
+                  </li>
+                   <li class="nav-item" *ngIf="referralCodeUser">
+                    <a class="nav-link" routerLink="/lander" routerLinkActive="active" > Reffer </a>
+                  </li>
+                  <!-- <li class="nav-item ml-25">
+                    <a class="nav-link" routerLink="/mentorship" routerLinkActive="active"> MENTORSHIP </a>
+                  </li> -->
+
+                  <li class="nav-item ml-25">
+                    <a class="nav-link" routerLink="/govtCompliance" routerLinkActive="active"> Govt Compliance
+                    </a>
+                  </li>
+
+                  <li class="nav-item" *ngIf="!referralCodeUser">
+                    <a class="header_btn" routerLink="/auth/login"> Login/Signup </a>
+                  </li>
+                  <li class="nav-item" *ngIf="referralCodeUser">
+                    <a class="header_btn" [routerLink]="['/auth/login']" [queryParams]="{ id: 1 }"> Login </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </nav>
+        </div>
+        <div class="col-xl-7 col-lg-7 col-12 d-none d-lg-block" *ngIf="(!isLogin && showSignBtn) && !referralCodeUser">
+          <nav class="main-menu navbar navbar-expand-lg" style="justify-content: right;">
+            <div class="nav-container">
+              <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav">
+                  <li class="nav-item" *ngIf="!showFranchise">
+                    <a class="nav-link" routerLink="/lander" routerLinkActive="active" > Reffer </a>
+                  </li>
+                  <li class="nav-item" *ngIf="showFranchise">
+                    <a class="nav-link" routerLink="/franchise" routerLinkActive="active"> Franchise </a>
+                  </li>
+                  <li class="nav-item" *ngIf="showFranchise && showDistributor">
+                    <a class="nav-link" routerLink="/distributor" routerLinkActive="active"> Distributor </a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" routerLink="/courses" routerLinkActive="active"> Courses </a>
+                  </li>
+                  <li class="nav-item ml-25">
+                    <a class="nav-link" routerLink="/govtCompliance" routerLinkActive="active"> Govt Compliance
+                    </a>
+                  </li>
+                  <li class="nav-item" *ngIf="referralCodeUser || !showFranchise">
+                    <a class="header_btn"[routerLink]="['/auth/login']" [queryParams]="{ id: 1 }"> Signin </a>
+                  </li>
+                  <li class="nav-item" *ngIf="showFranchise">
+                    <a class="header_btn" [routerLink]="['/auth/login']" [queryParams]="{ id: 1 }"> Signin </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </nav>
+        </div>
+        <!-- for mobile  -->
+        <div *ngIf="!isLogin"
+          class="mobile-toggle_wrapper d-flex align-items-center justify-content-between d-lg-none col-4 p-0"
+          style="padding-right: 40px !important;"
+          >
+          <li class="nav-item"></li>
+          <div class="mobile_toggle closebtn" (click)="openSideNav()"></div>
+        </div>
+        <div *ngIf="isLogin" class="d-lg-none mobile-toggle_wrapper mobile-div" style="padding-right: 15px !important;">
+          <h1>Dashboard</h1>
+          <a class="nav-link dropdown-toggle user-cion-m" href="#" id="userDropdown" role="button"
+            data-bs-toggle="dropdown" aria-expanded="false" (click)="showUserDetails()" style="">
+            <i class="fas fa-user-circle" id="_i" style="font-size: 24px; text-align: right;"></i>
+          </a>
+        </div>
+        <div *ngIf="isLogin" class="d-lg-none mobile-toggle_wrapper mobile-div">
+          <div class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown"
+            style="display: block;right: 10px;top: 71px;" *ngIf="_showUserDetails">
+            <div class="px-4 py-3" style="min-width: 300px;">
+              <div class="text-center mb-3">
+                <img src="../../../assets/images/avatar.png" alt="User" class="rounded-circle"
+                  style="width: 80px; height: 80px; object-fit: cover;">
+              </div>
+              <div class="text-center">
+                <h4 class="mb-1">{{userName}}</h4>
+                <br>
+                <p class="text mb-1">Referred By: {{referred_by}}</p>
+                <br>
+                <h3 class="mb-1">Login Details:</h3>
+                <p class="text mb-1">Email: {{email}}</p>
+                <p class="text mb-1">Password: ******</p>
+                <button (click)="open();showUserDetails()" style="cursor: pointer; z-index: 99999 !important;">Reset
+                  Password</button>
+              </div>
+            </div>
+            <div class="dropdown-divider"></div>
+            <a class="dropdown-item" (click)="logout()" style="cursor: pointer;">
+              <i class="fas fa-sign-out-alt me-2"></i> Logout
+            </a>
+          </div>
+        </div>
+     
+
+      </div>
+    </div>
+  </div>
+</header>
+
+<div id="mySidenav" class="sidenav d-lg-none" >
+  <a href="javascript:void(0)" class="closebtn" (click)="closeSideNav()">&times;</a>
+  <ul class="navbar-nav">
+    <li class="nav-item"  *ngIf="!showFranchise && !showDistributor && !isLander">
+      <a class="nav-link" routerLink="/home" routerLinkActive="active" (click)="closeSideNav()"> Home</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" routerLink="/courses" routerLinkActive="active" (click)="closeSideNav()"> Courses </a>
+    </li>
+    <li class="nav-item dropddown"  *ngIf="!showFranchise && !showDistributor && !isLander">
+      <ul class="child_menu_wrapper" style="display: block;">
+        <li><a routerLink="/family-pack" class="nav-link" (click)="closeSideNav()">Family Pack</a></li>
+      </ul>
+    </li>
+     <li class="nav-item" *ngIf="(!showFranchise && referralCodeUser) || isLander">
+      <a class="nav-link" routerLink="/lander" routerLinkActive="active" (click)="closeSideNav()"> Refferal </a>
+    </li>
+    <li class="nav-item"  *ngIf="showFranchise">
+      <a class="nav-link" routerLink="/franchise" routerLinkActive="active"  (click)="closeSideNav()"> Franchise </a>
+    </li>
+    <li class="nav-item"  *ngIf="showFranchise && showDistributor">
+      <a class="nav-link" routerLink="/distributor" routerLinkActive="active"  (click)="closeSideNav()"> Distributor </a>
+    </li>
+    <li class="nav-item ml-25">
+      <a class="nav-link" routerLink="/govtCompliance" routerLinkActive="active" (click)="closeSideNav()"> Govt
+        Compliance </a>
+    </li>
+    <li class="nav-item" *ngIf="!showFranchise && !referralCodeUser && !isLander">
+      <a class="header_btn" [routerLink]="['/auth/login']" [queryParams]="{ id: 1 }" (click)="closeSideNav()"> Login </a>
+    </li>
+    <li class="nav-item"  *ngIf="referralCodeUser || isLander || showDistributor || showFranchise">
+      <a class="header_btn" [routerLink]="['/auth/login']" [queryParams]="{ id: 1 }" (click)="closeSideNav()">Login </a>
+    </li>
+  </ul>
+</div>
+
+<div class="overlay"></div>
+
+<div class="dialog-container" *ngIf="isOpen">
+
+  <app-reset-password style="z-index: 999;" (closeEvent)="close()"></app-reset-password>
+
+</div>

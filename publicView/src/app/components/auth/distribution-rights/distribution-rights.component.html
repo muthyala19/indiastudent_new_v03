@@ -1,0 +1,725 @@
+<br>
+<br>
+<br>
+<br>
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IndiaStudent.com - Distribution Rights Opportunity</title> -->
+    <!-- Bootstrap 5 CSS -->
+    <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet"> -->
+    <!-- Font Awesome -->
+    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"> -->
+    <!-- Google Fonts -->
+    <!-- <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300 !important ;400 !important ;500 !important ;600 !important ;700&family=Montserrat:wght@700 !important ;800 !important ;900&display=swap" rel="stylesheet"> -->
+   <style>
+       ::ng-deep :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #f72585;
+            --success: #4cc9f0;
+            --warning: #f8961e;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gradient-primary: linear-gradient(135deg, #4361ee, #3a0ca3);
+            --gradient-accent: linear-gradient(135deg, #f72585, #b5179e);
+            --gradient-accent_1: linear-gradient(135deg, #f7d125, #db901e);
+            --gradient-success: linear-gradient(135deg, #4cc9f0, #4895ef);
+        }
+        
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        h1, h2, h3, h4, h5, .display-1, .display-2, .display-3, .display-4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+        
+        body {
+            background-color: #f8f9ff;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        .header-section {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 60px 0 40px;
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 50px;
+            box-shadow: 0 10px 30px rgba(67, 97, 238, 0.3);
+        }
+        
+        .logo-text {
+            font-size: 2.5rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .highlight-box {
+            /* background: rgba(255, 255, 255, 0.15); */
+            background: rgb(64 27 171);
+            border-radius: 20px;
+            padding: 25px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            margin: 20px 0;
+            transition: transform 0.3s;
+        }
+        
+        .highlight-box:hover {
+            transform: translateY(-5px);
+        }
+        
+        .highlight-number {
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: var(--gradient-accent_1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 40px;
+            padding-bottom: 15px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 5px;
+            background: var(--gradient-accent);
+            border-radius: 10px;
+        }
+        
+        .section-title.center:after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .card-feature {
+            border: none;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            height: 100%;
+        }
+        
+        .card-feature:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            display: inline-block;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .revenue-card {
+            background: var(--gradient-success);
+            color: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px 0;
+            box-shadow: 0 10px 20px rgba(76, 201, 240, 0.3);
+        }
+        
+        .ai-tools-section {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 60px 0;
+            border-radius: 30px;
+            margin: 60px 0;
+            box-shadow: 0 10px 30px rgba(67, 97, 238, 0.3);
+        }
+        
+        .ai-tool-item {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-left: 5px solid var(--accent);
+            transition: all 0.3s;
+        }
+        
+        .ai-tool-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(10px);
+        }
+        
+        .percentage-badge {
+            display: inline-block;
+            background: var(--gradient-accent);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(247, 37, 133, 0.3);
+        }
+        
+        .step-card {
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 20px;
+            background: white;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .step-number {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: var(--gradient-accent);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 15px rgba(247, 37, 133, 0.3);
+        }
+        
+        .cta-section {
+            background: var(--gradient-accent);
+            color: white;
+            padding: 60px 0;
+            border-radius: 30px;
+            text-align: center;
+            margin: 60px 0;
+            box-shadow: 0 10px 30px rgba(247, 37, 133, 0.3);
+        }
+        
+        .btn-custom {
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+        }
+        
+        .btn-primary-custom {
+            background: var(--gradient-primary);
+            color: white;
+        }
+        
+        .btn-accent-custom {
+            background: var(--gradient-accent);
+            color: white;
+        }
+        
+        .btn-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .profit-breakdown {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+            margin: 30px 0;
+        }
+        
+        .profit-bar {
+            height: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 20px 0;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .profit-you {
+            background: var(--success);
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: white;
+        }
+        
+        .profit-company {
+            background: var(--primary);
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: white;
+        }
+        
+        .investment-badge {
+            position: absolute;
+            top: 16px;
+            right: 20px;
+            background: var(--gradient-accent);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            box-shadow: 0 5px 15px rgba(247, 37, 133, 0.3);
+        }
+        
+        .footer-section {
+            background: var(--dark);
+            color: white;
+            padding: 40px 0 20px;
+            border-radius: 30px 30px 0 0;
+            margin-top: 60px;
+        }
+        
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            margin: 0 5px;
+            transition: all 0.3s;
+        }
+        
+        .social-icon:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+        
+        @media (max-width: 768px) {
+            .header-section {
+                padding: 40px 0 30px;
+                border-radius: 0 0 20px 20px;
+            }
+            
+            .logo-text {
+                font-size: 1.5rem;
+            }
+            
+            .highlight-number {
+                font-size: 2.5rem;
+            } 
+            .mat-typography p {
+                font-size: 1rem;
+            }
+        }
+        .main-area#mainArea{
+
+            i.fa, .fa, .fab, .fad, .fal, .far, .fas {
+                font-family: var(--fa-style-family, "Font Awesome 6 Free") !important;
+                font-weight: var(--fa-style, 900) !important;
+            }
+             .step-card h4 {
+                color:#212529;
+                margin-top: 28px !important;
+             }
+        } 
+    </style>
+<!-- </head>
+<body> -->
+    <div class="main-area" id="mainArea">
+        <!-- Header Section -->
+        <section class="header-section">
+            <div class="container">
+                <div class="row align-items-center">
+                    
+                    <div class="col-lg-7">
+                        <h1 class="logo-text mb-3">INDIASTUDENT.COM</h1>
+                        <h2 class="mb-4">Family-Pack Courses Distribution Rights Opportunity</h2>
+                        <div class="highlight-box">
+                            <h3 class="mb-3">Earn unlimited income with our digital courses through our proven distribution partnership model.</h3>
+                            <div class="d-flex align-items-center">
+                                <div class="me-4">
+                                    <div class="highlight-number">₹99K</div>
+                                    <div class="small">One-time investment</div>
+                                </div>
+                                <div>
+                                    <div class="highlight-number">Lifetime</div>
+                                    <div class="small">Earning potential</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-5 text-center">
+                        <div class="p-4 bg-white rounded-3 shadow">
+                            <h4 class="text-primary mb-3">Start Earning Today</h4>
+                            <p class="text-muted">Join India's fastest-growing digital education distribution network</p>
+                            <i class="fas fa-coins fa-3x text-warning mb-3"></i>
+                            <p class="small text-muted mb-0">Limited Time Offer: First 100 partners receive exclusive AI training worth ₹25,000 FREE!</p>
+                        </div>
+                        <!-- <iframe
+                            width="80%"
+                            height="294"
+                            src="https://www.youtube.com/embed/a5x4exMZ_0E?autoplay=1&mute=1"
+                            title="YouTube video player"
+                            frameborder="0"
+                            allow="autoplay; encrypted-media"
+                            allowfullscreen>
+                        </iframe> -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Business Model Overview -->
+        <section class="py-5">
+            <div class="container">
+                <h2 class="section-title">Business Model Overview</h2>
+                <p class="lead mb-5">Become a distribution partner with IndiaStudent.com and unlock a powerful revenue stream. Our straightforward model ensures you start earning from day one.</p>
+                
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="card-feature p-4 text-center">
+                            <div class="card-icon">
+                                <i class="fa fa-whatsapp"></i>
+                            </div>
+                            <h4 class="mb-3">5 Lakh WhatsApp Credits FREE</h4>
+                            <p class="text-muted">Reach millions of potential customers instantly with our complimentary bulk messaging credits.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card-feature p-4 text-center">
+                            <div class="card-icon">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <h4 class="mb-3">36+ Premium Courses</h4>
+                            <p class="text-muted">Sell high-demanded digital courses across India, business, and career development—all ready to distribute.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card-feature p-4 text-center">
+                            <div class="card-icon">
+                                <i class="fas fa-money-bill-wave"></i>
+                            </div>
+                            <h4 class="mb-3">Instant Payouts</h4>
+                            <p class="text-muted">Earn ₹5,000 per sale, credited directly to your account. Fair 50-50 split ensures both partners benefit equally.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Revenue Breakdown -->
+        <section class="py-5 bg-light">
+            <div class="container">
+                <h2 class="section-title center text-center">Income Per Course Sale Breakdown</h2>
+                
+                <div class="row align-items-center">
+                    <div class="col-lg-5">
+                        <div class="profit-breakdown">
+                            <h4 class="mb-4">Course Selling Price: <span class="text-primary">₹9,999</span></h4>
+                            
+                            <div class="profit-bar d-flex" style="border-radius: 0px; height: 80px;">
+                                <div class="profit-you" style="width: 50%; padding: 15px;">Your Earnings: ₹5,000 (50%)</div>
+                                <div class="profit-company" style="width: 50%; padding: 5px;">Company Share: ₹4,999 (50%)</div>
+                            </div>
+                            
+                            <div class="mt-4">
+                                <p><i class="fas fa-check-circle text-success me-2"></i> Competitive pricing that appeals to Indian learners seeking quality.</p>
+                                <p><i class="fas fa-check-circle text-success me-2"></i> Passive income work from home courses</p>
+                                <p><i class="fas fa-check-circle text-success me-2"></i> Instant profit credited to you on every single sale—no delays, no deductions.</p>
+                            </div>
+                            
+                            <div class="mt-4 p-3 bg-warning bg-opacity-10 border-start border-5 border-warning">
+                                <p class="mb-0"><strong>Pro Tip:</strong> With just 2 sales daily, you recover your initial investment in less than 20 days!</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-7">
+                        <div class="revenue-card">
+                            <h3 class="mb-4">Revenue Split</h3>
+                            <div class="row text-center">
+                                <div class="col-md-6 mb-4">
+                                    <div class="display-4 fw-bold">₹5,000</div>
+                                    <h5>Your Earnings (50%)</h5>
+                                    <p class="mb-0">Instant payout on every sale</p>
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <div class="display-4 fw-bold">₹4,999</div>
+                                    <h5>Company Share (50%)</h5>
+                                    <p class="mb-0">Platform & support costs</p>
+                                </div>
+                            </div>
+                            <div class="mt-4 text-center">
+                                <h4 class="mb-3">Total Course Price: ₹9,999</h4>
+                                <p>Fair revenue split that sustains the platform and ensures ongoing support.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+         <section class="py-5 bg-light" style="height: 3900px;">
+            <!-- <div class="container"> -->
+                <!-- <div class="row align-items-center" style="height: 500px;"> -->
+                    <iframe src="../../../../assets/course_sales_calculator.html"
+                        width="100%" height="100%" style="overflow: hidden;"
+                    ></iframe>
+                <!-- </div> -->
+            <!-- </div> -->
+         </section>
+
+        <!-- AI Tools Section -->
+        <section class="ai-tools-section">
+            <div class="container">
+                <div class="row align-items-center mb-5">
+                    <div class="col-lg-8">
+                        <h2 class="mb-3">AI Tools to Boost Sales (90% Faster Growth)</h2>
+                        <p class="lead">Leverage cutting-edge artificial intelligence to accelerate your sales process and reach more customers efficiently. Modern AI tools reduce manual effort whilst maximising conversions.</p>
+                    </div>
+                    <div class="col-lg-4 text-center">
+                        <div class="percentage-badge">90% Faster Conversions</div>
+                        <p class="small">AI-powered automation accelerates your sales cycle significantly.</p>
+                    </div>
+                </div>
+                
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="ai-tool-item">
+                            <h4><i class="fas fa-ad me-2"></i> Social Ads Mastery</h4>
+                            <p class="mb-0">Earn Money with Facebook Ads, Youtube Ads, Instagram Ads & Google Ads.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="ai-tool-item">
+                            <h4><i class="fas fa-robot me-2"></i> Carwa AI</h4>
+                            <p class="mb-0">Create stunning posters, flyers, and social media creatives in minutes—no design experience required.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="ai-tool-item">
+                            <h4><i class="fab fa-whatsapp me-2"></i> WhatsApp Automation</h4>
+                            <p class="mb-0">Utilize your 5 lakh credits for bulk messaging campaigns that reach Lakhs of customers.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="ai-tool-item">
+                            <h4><i class="fas fa-chart-line me-2"></i> Predictive Analytics</h4>
+                            <p class="mb-0">Identify best-selling courses and optimal messaging times with our advanced AI tools.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row mt-5">
+                    <div class="col-12">
+                        <div class="text-center">
+                            <h4 class="mb-3">Additional AI Advantages</h4>
+                            <div class="d-flex flex-wrap justify-content-center">
+                                <span class="badge bg-light text-dark me-2 mb-2 p-2">Generate Sales & Grow with our Advanced AI Power Tools</span>
+                                <span class="badge bg-light text-dark me-2 mb-2 p-2">AI Ads Tools for high-performing ad copy</span>
+                                <span class="badge bg-light text-dark mb-2 p-2">Predictive Analytics for optimal results</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us -->
+        <section class="py-5">
+            <div class="container">
+                <h2 class="section-title center text-center mb-5">Why Choose IndiaStudent.com</h2>
+                <p class="lead text-center mb-5">Join India's fastest-growing digital education distribution network. We've created the perfect ecosystem for ambitious entrepreneurs to thrive.</p>
+                
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="step-card position-relative">
+                            <div class="step-number">1</div>
+                            <div class="mb-3">
+                                <i class="fas fa-money-bill-wave fa-3x text-primary"></i>
+                            </div>
+                            <h4 class="mb-3">One-Time Investment, Lifetime Income</h4>
+                            <p class="text-muted">Pay once, earn forever. No renewal fees, no subscription charges—just unlimited earning potential.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="step-card position-relative">
+                            <div class="step-number">2</div>
+                            <div class="mb-3">
+                                <i class="fas fa-box-open fa-3x text-success"></i>
+                            </div>
+                            <h4 class="mb-3">No Product Creation Required</h4>
+                            <p class="text-muted">Skip the complexity of course development. We provide 36+ ready-to-sell, high-quality courses.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="step-card position-relative">
+                            <div class="step-number">3</div>
+                            <div class="mb-3">
+                                <i class="fas fa-chart-pie fa-3x text-accent"></i>
+                            </div>
+                            <h4 class="mb-3">High Profit Margin (50%)</h4>
+                            <p class="text-muted">Industry-leading revenue share ensures your efforts are handsomely rewarded with every transaction.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row mt-5">
+                    <div class="col-md-4 text-center">
+                        <div class="p-4">
+                            <i class="fas fa-robot fa-3x text-primary mb-3"></i>
+                            <h5>AI Tools</h5>
+                            <p class="small text-muted">Automate outreach with cutting-edge AI</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <div class="p-4">
+                            <i class="fab fa-whatsapp fa-3x text-success mb-3"></i>
+                            <h5>WhatsApp Scale</h5>
+                            <p class="small text-muted">5 Lakh credits to reach massive audience</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <div class="p-4">
+                            <i class="fas fa-coins fa-3x text-warning mb-3"></i>
+                            <h5>Massive Revenue</h5>
+                            <p class="small text-muted">Unlimited earning potential</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section id="get-started" class="cta-section">
+            <div class="container">
+                <h2 class="mb-4">Start Earning Today</h2>
+                <p class="lead mb-5">Join thousands of successful partners who are already building their digital business with IndiaStudent.com</p>
+                
+                <div class="row g-4 mb-5">
+                    <div class="col-md-4">
+                        <div class="step-card position-relative">
+                            <div class="investment-badge">₹99K</div>
+                            <div class="step-number">01</div>
+                            <h4 class="mb-3">Buy Distribution Rights</h4>
+                            <p class="text-muted">Secure your partnership with a one-time investment. Lifetime earning rights unlocked immediately.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="step-card position-relative">
+                            <div class="step-number">02</div>
+                            <h4 class="mb-3">Get 5 Lakh WhatsApp Credits FREE</h4>
+                            <p class="text-muted">Receive your complimentary bulk messaging credits to kickstart your distribution journey instantly.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="step-card position-relative">
+                            <div class="step-number">03</div>
+                            <h4 class="mb-3">Sell | Earn | Growth</h4>
+                            <p class="text-muted">Start selling premium courses, earn ₹5,000 per sale, and scale your business with our AI-powered Tools.</p>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="row">
+                    <div class="col-lg-8 mx-auto">
+                        <div class="p-4 bg-gradient rounded-3 shadow-lg" style="background: linear-gradient(to right, #ff7e5f, #feb47b);">
+                            <h2 class="text-white mb-3"><i class="fas fa-gift"></i> Limited Time Offer!</h2>
+                            <p class="text-white mb-4" style="font-size: 1.2rem;">
+                                <strong>Join-Start-Your Distribution Business</strong> with <span style="color: #ffdb58;">PART-PAYMENT</span> to reserve your <span style="font-weight: bold; color: #fcff47;">SLOT</span>. 
+                                The remaining amount can be paid after <span style="color: #32cd32;">ADMINISTRATION</span> approval for your distribution acceptance.
+                            </p>
+                            <p class="text-white mb-4" style="font-size: 1.5rem; font-weight: bold; color: #ff6347;">
+                                <i class="fas fa-credit-card"></i> &nbsp;<span>PART-PAYMENT: </span> <span style="color: #ffff00;">Rs. 2999/-</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+               
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <!-- <footer class="footer-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h3 class="logo-text mb-3">IndiaStudent.com</h3>
+                    <h5 class="mb-4">Learn • Earn • Refer</h5>
+                    <p class="text-light mb-0">© 2023 IndiaStudent.com. All rights reserved.</p>
+                </div>
+                <div class="col-lg-6 text-lg-end">
+                    <div class="mb-4">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                    <p class="text-light">Digital Education Distribution Network</p>
+                </div>
+            </div>
+        </div>
+    </footer> -->
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script> -->
+    <script>
+        // Simple animation for elements when they come into view
+        document.addEventListener('DOMContentLoaded', function() {
+            const animatedElements = document.querySelectorAll('.card-feature, .ai-tool-item, .step-card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            animatedElements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(el);
+            });
+            
+            // Add smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if(targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+<!-- </body>
+</html> -->

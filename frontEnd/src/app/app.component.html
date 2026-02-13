@@ -1,0 +1,9 @@
+<app-header *ngIf="showHedFoot"></app-header>
+<main>
+  <router-outlet></router-outlet>
+</main>
+<!-- {{showFooter}} <br>
+{{showHedFoot}} -->
+<!-- <div *ngFor="showFooter"> -->
+  <app-footer *ngIf="(showFooter?showHedFoot:showFooter)"></app-footer>
+<!-- </div> -->

@@ -1,0 +1,17 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  
+  # Pass through API requests (anything starting with /api/)
+  RewriteCond %{REQUEST_URI} ^/api/
+  RewriteRule ^ - [L]
+  
+  # Pass through direct file and directory requests
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+  
+  # Angular frontend routing - redirect everything else to index.html
+  RewriteRule ^index\.html$ - [L]
+  RewriteRule ^ /index.html [L]
+</IfModule>

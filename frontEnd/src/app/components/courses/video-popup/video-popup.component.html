@@ -1,0 +1,24 @@
+<div class="popup-container">
+    
+    <br>
+  <button class="details-btn" (click)="toggleSidebar()">Course Details</button>
+
+  <div class="video-wrapper">
+    <h3>{{ data.title }}</h3>
+    <div>
+        <iframe
+          [src]="data.videoUrl | safeUrl"
+          frameborder="0"
+          allowfullscreen>
+        </iframe>
+    </div>
+  </div>
+
+  <mat-drawer-container class="drawer-container" *ngIf="showSidebar">
+    <mat-drawer mode="over" opened position="end">
+      <h3>{{ data.title }}</h3>
+      <!-- <p>{{ data.description }}</p> -->
+      <button mat-button (click)="toggleSidebar()">Close</button>
+    </mat-drawer>
+  </mat-drawer-container>
+</div>

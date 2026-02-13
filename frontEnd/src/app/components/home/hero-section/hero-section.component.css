@@ -1,0 +1,119 @@
+/* Slick Carousel Default Styles */
+.slick-slider {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -ms-touch-action: pan-y;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.slick-list {
+  position: relative;
+  overflow: hidden;
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+
+.slick-slide {
+  float: left;
+  min-height: 1px;
+  display: none;
+}
+
+.slick-initialized .slick-slide {
+  display: block;
+}
+
+/* Vertical Slider Specific Styles */
+.vertical_slider_wrap {
+  height: 400px;
+}
+
+.vertical_slider_wrap .slick-list {
+  height: 100% !important;
+}
+
+.vertical_slider_wrap .slick-track {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.vertical_slider_wrap .slick-slide {
+  float: none;
+  height: auto !important;
+  margin-bottom: 20px;
+}
+
+.vertical_slider_wrap .slick-dots {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex !important;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+}
+
+.vertical_slider_wrap .slick-dots li {
+  margin: 5px 0;
+  list-style: none;
+}
+
+.vertical_slider_wrap .slick-dots button {
+  font-size: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ccc;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.vertical_slider_wrap .slick-dots .slick-active button {
+  background: #007bff;
+}
+
+/* Testimonial Card Styles */
+.testimonie-card {
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+  height: 100%;
+  margin: 0 10px;
+}
+
+.testimonie-card:hover {
+  transform: translateY(-5px);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 992px) {
+  .vertical_slider_wrap .slick-dots {
+    position: relative;
+    flex-direction: row;
+    justify-content: center;
+    top: auto;
+    right: auto;
+    transform: none;
+    margin-top: 15px;
+  }
+  
+  .vertical_slider_wrap .slick-dots li {
+    margin: 0 5px;
+  }
+}
+.answer-open{
+  max-height: inherit !important;
+}

@@ -1,0 +1,924 @@
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #1e90ff;
+            --dark-blue: #0e2a47;
+            --darker-blue: #020b18;
+            --light-blue: #4db8ff;
+            --accent-red: #f44336;
+            --light-red: #ff5252;
+            --card-bg: rgba(255, 255, 255, 0.08);
+            --white: #ffffff;
+            --gradient-bg: radial-gradient(circle at top left, #0e2a47, #020b18);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--white);
+            background-color: #01050f;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 92%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        h1, h2, h3, h4 {
+            font-weight: 700;
+            line-height: 1.3;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+        }
+        
+        h2 {
+            font-size: 2.4rem;
+            margin-bottom: 20px;
+        }
+        
+        h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        p {
+            font-size: 1.05rem;
+            color: #d1e8ff;
+        }
+        
+        .subtext {
+            font-size: 1.2rem;
+            color: #a0d2ff;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        /* Header */
+        .header {
+            background: rgba(2, 11, 24, 0.95);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(30, 144, 255, 0.2);
+        }
+        
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo img {
+            height: 40px;
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(to right, var(--primary-blue), var(--light-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary-blue);
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            background: var(--gradient-bg);
+            padding-top: 120px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: rgba(30, 144, 255, 0.1);
+            border-radius: 50%;
+            z-index: 0;
+        }
+        
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-left h1 {
+            color: var(--primary-blue);
+            margin-bottom: 5px;
+        }
+        
+        .hero-left h2 {
+            font-size: 2.8rem;
+            margin-bottom: 30px;
+            background: linear-gradient(to right, #ffffff, #a0d2ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            color: orangered !important;
+        }
+        
+        .hero-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .feature-box p{
+            color: orangered !important;
+        }
+        .feature-box i{
+            color: green;
+        }
+        .feature-box {
+            background: var(--card-bg);
+            padding: 25px 20px;
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .feature-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .feature-box h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--white);
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+        
+        .feature-box p {
+            color: #b3e0ff;
+            font-size: 1rem;
+        }
+        
+        .feature-box.highlight small{
+            color: yellowgreen;
+        }
+        .feature-box.highlight {
+            border: 2px solid var(--accent-red);
+            background: rgb(4 15 31);
+            grid-column: span 2;
+        }
+        
+        .feature-box.highlight h3 {
+            color: white;
+        }
+        
+        .hero-right {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .hero-img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Skills Section */
+        .skills-section {
+            background: #040f1f;
+            position: relative;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .skill-box {
+            background: var(--card-bg);
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 16px;
+            transition: all 0.3s;
+            border: 1px solid rgba(30, 144, 255, 0.1);
+        }
+        
+        .skill-box:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary-blue);
+            box-shadow: 0 10px 20px rgba(30, 144, 255, 0.1);
+        }
+        .skill-box h3{
+            color: yellowgreen;
+        }
+
+        .skills-section a{
+            background: orangered;
+            color: white;
+        }
+        
+        .skill-icon {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+            color: orangered;
+        }
+        
+        .course-link {
+            text-align: center;
+            margin-top: 50px;
+        }
+        
+        /* Journey Section */
+        .journey-section {
+            background: radial-gradient(circle, #071b33, #030b18);
+            position: relative;
+        }
+        
+        .journey-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .journey-left img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .step-box {
+            background: var(--card-bg);
+            padding: 25px;
+            border-left: 5px solid var(--primary-blue);
+            margin-bottom: 25px;
+            border-radius: 0 16px 16px 0;
+            transition: transform 0.3s;
+        }
+        
+        .step-box:hover {
+            transform: translateX(10px);
+        }
+        
+        .step-box i {
+            color: yellowgreen !important
+        }
+        .step-box h4 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+            color: orangered;
+        }
+        .journey-section a{
+            background: orangered;
+            color: white;
+        }
+        
+        /* Income Section */
+        .income-section {
+            background: #020b18;
+            text-align: center;
+        }
+        
+        .income-note {
+            color: orangered !important;
+            font-size: 1.3rem;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+        
+        .income-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .income-card {
+            background: linear-gradient(145deg, #0b3a75, #041327);
+            padding: 35px 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s;
+        }
+        
+        .income-card:hover {
+            transform: scale(1.05);
+        }
+        
+        .income-card h3 {
+            font-size: 2.5rem;
+            color: #4dffc3;
+            margin-bottom: 5px;
+        }
+        
+        .income-card p {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #fff;
+        }
+        
+        .income-card small {
+            color: #a0d2ff;
+            font-size: 0.9rem;
+        }
+        
+        .income-actions {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            margin-top: 50px;
+            gap: 25px;
+        }
+        
+        .action-box {
+            background: var(--card-bg);
+            padding: 25px 20px;
+            border-radius: 16px;
+            border: 1px solid rgba(30, 144, 255, 0.2);
+        }
+        
+        .action-box h4{
+            color: yellowgreen
+        }
+        .action-icon {
+            font-size: 2.2rem;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+            color: orangered;
+        }
+        
+        /* CTA Section */
+        .cta-section a{
+            background: orangered;
+            color: white;
+        }
+        .cta-grid h3{
+            color: yellowgreen !important;
+        }
+        .cta-section {
+            background: #010916;
+            text-align: center;
+        }
+        
+        .cta-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        
+        .cta-box {
+            background: rgba(30, 144, 255, 0.1);
+            padding: 40px 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(30, 144, 255, 0.3);
+        }
+        
+        .cta-box h3 {
+            margin-bottom: 25px;
+            color: var(--white);
+        }
+        
+        /* Buttons */
+        .btn-primary, .btn-outline {
+            display: inline-block;
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            text-align: center;
+            cursor: pointer;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(to right, var(--primary-blue), #4db8ff);
+            color: var(--white);
+            border: none;
+            box-shadow: 0 5px 15px rgba(30, 144, 255, 0.4);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(30, 144, 255, 0.6);
+        }
+        
+        .btn-outline {
+            border: 2px solid var(--primary-blue);
+            color: var(--primary-blue);
+            background: transparent;
+        }
+        
+        .btn-outline:hover {
+            background: rgba(30, 144, 255, 0.1);
+            transform: translateY(-3px);
+        }
+        
+        .mt {
+            margin-top: 20px;
+            display: inline-block;
+        }
+        
+        /* Footer */
+        .footer {
+            background: #01050f;
+            padding: 40px 0 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+        
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, var(--primary-blue), var(--light-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-links a {
+            color: #a0d2ff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-blue);
+        }
+        
+        .copyright {
+            color: #6c8eb5;
+            font-size: 0.9rem;
+            margin-top: 20px;
+        }
+        
+        /* Responsive */
+        @media(max-width: 992px) {
+            .hero-grid, .journey-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .hero-right {
+                order: -1;
+            }
+            
+            h1 {
+                font-size: 2.4rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+        }
+        
+        @media(max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero-features, .cta-grid, .income-actions {
+                grid-template-columns: 1fr;
+            }
+            
+            .feature-box.highlight {
+                grid-column: span 1;
+            }
+            
+            .income-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+            
+            .hero-section {
+                padding-top: 100px;
+            }
+        }
+        
+        @media(max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .feature-box, .step-box, .income-card {
+                padding: 20px 15px;
+            }
+            
+            .btn-primary, .btn-outline {
+                padding: 12px 25px;
+                font-size: 1rem;
+            }
+        }
+        .section-title{
+            color: white;
+        }
+    </style>
+
+    <!-- Header -->
+    <!-- <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap" style="color: #1e90ff; font-size: 2rem;"></i>
+                <div class="logo-text">IndiaStudent</div>
+            </div>
+            <nav class="nav-links">
+                <a href="#courses">Courses</a>
+                <a href="#earn">Earn</a>
+                <a href="#refer">Refer</a>
+                <a href="#income">Income</a>
+                <a href="#signup" class="btn-outline">Sign Up</a>
+            </nav>
+        </div>
+    </header> -->
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+        <div class="container">
+            <div class="hero-grid align-items-start">
+                <div class="hero-left">
+                    <h1>Learn – Earn – Refer</h1>
+                    <h2>INDIA STUDENT</h2>
+                    
+                    <div class="hero-features">
+                        <div class="feature-box">
+                            <h3><i class="fas fa-laptop-code"></i> Learn High-Demand Skills</h3>
+                            <p>Access 36+ premium digital courses with lifetime access.</p>
+                        </div>
+                        
+                        <div class="feature-box">
+                            <h3><i class="fas fa-user-tie"></i> Earn as a Freelancer</h3>
+                            <p>Turn your expertise into income through freelancing immediately.</p>
+                        </div>
+                        
+                        <div class="feature-box">
+                            <h3><i class="fas fa-share-alt"></i> Earn by Referring</h3>
+                            <p>Generate income by referring our courses with AI tools.</p>
+                        </div>
+                        
+                        <div class="feature-box highlight">
+                            <h3>Earn ₹15,400 /-</h3>
+                            <p>On Each Successful Referral</p>
+                            <small>From IndiaStudent.com – Limited Offer</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hero-right">
+                    <!-- <iframe
+                            width="80%"
+                            height="294"
+                            src="https://www.youtube.com/embed/a5x4exMZ_0E?autoplay=1&mute=1"
+                            title="YouTube video player"
+                            frameborder="0"
+                            allow="autoplay; encrypted-media"
+                            allowfullscreen>
+                        </iframe> -->
+                    <img src="../../../../assets/images/student.jpg" alt="Student learning online" class="hero-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Master Digital Landscape -->
+    <section class="skills-section" id="courses">
+        <div class="container">
+            <h2 class="section-title">Master the Digital Landscape</h2>
+            <p class="subtext">
+                A comprehensive library of job-ready digital courses. Stop waiting and start building your future today.
+            </p>
+            
+            <div class="skills-grid">
+                <div class="skill-box">
+                    <div class="skill-icon"><i class="fas fa-bullhorn"></i></div>
+                    <h3>Digital Marketing</h3>
+                    <p>Master the art of online promotion and brand building.</p>
+                </div>
+                
+                <div class="skill-box">
+                    <div class="skill-icon"><i class="fas fa-mobile-alt"></i></div>
+                    <h3>Mobile Marketing</h3>
+                    <p>Reach customers directly on their most used devices.</p>
+                </div>
+                
+                <div class="skill-box">
+                    <div class="skill-icon"><i class="fas fa-building"></i></div>
+                    <h3>Real Estate with AI</h3>
+                    <p>Revolutionize property sales using cutting-edge AI tools.</p>
+                </div>
+                
+                <div class="skill-box">
+                    <div class="skill-icon"><i class="fas fa-code"></i></div>
+                    <h3>Web Designing</h3>
+                    <p>Create stunning, responsive websites that convert visitors.</p>
+                </div>
+                
+                <div class="skill-box">
+                    <div class="skill-icon"><i class="fas fa-ad"></i></div>
+                    <h3>Social Ads Mastery</h3>
+                    <p>Earn with Facebook, YouTube, Instagram & Google Ads.</p>
+                </div>
+                
+                <div class="skill-box">
+                    <div class="skill-icon"><i class="fas fa-robot"></i></div>
+                    <h3>AI Tools</h3>
+                    <p>Generate sales with our AI-powered tools and support.</p>
+                </div>
+            </div>
+            
+            <!-- <div class="course-link">
+                <a routerLink="/courses" class="btn-primary">Explore Our Full Catalog</a>
+            </div> -->
+        </div>
+    </section>
+
+    <!-- Start Journey -->
+    <section class="journey-section" id="earn">
+        <div class="container">
+            <h2 class="section-title">Start Your Earning Journey Now</h2>
+            <p class="subtext">Don't let another day pass without investing in yourself. Join a community of learners turning knowledge into income.</p>
+            
+            <div class="journey-grid">
+                <div class="journey-left">
+                    <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Students collaborating">
+                </div>
+                
+                <div class="journey-right">
+                    <div class="step-box">
+                        <h4><i class="fas fa-user-plus"></i> Sign Up Today</h4>
+                        <p>Create your account instantly to get started.</p>
+                    </div>
+                    
+                    <div class="step-box">
+                        <h4><i class="fas fa-road"></i> Select Your Path</h4>
+                        <p>Choose courses aligned with your career goals and start learning.</p>
+                    </div>
+                    
+                    <div class="step-box">
+                        <h4><i class="fas fa-money-bill-wave"></i> Monetize Your Skills</h4>
+                        <p>Apply your skills as a freelancer or use our referral program to earn.</p>
+                    </div>
+                    
+                    <!-- <a href="https://indiastudent.com/code/abcd1234" class="btn-primary mt">Signup Now</a> -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Income Potential -->
+    <section class="income-section" id="income">
+        <div class="container">
+            <h2 class="section-title">Your Income Potential</h2>
+            <p class="income-note">For 1 Referral You Earn ₹15,400</p>
+            <p class="subtext">With just 2 referrals per day, watch your earnings multiply</p>
+            
+            <div class="income-grid">
+                <div class="income-card">
+                    <h3>₹30,800</h3>
+                    <p>Daily Income</p>
+                    <small>2 referrals × ₹15,400</small>
+                </div>
+                
+                <div class="income-card">
+                    <h3>₹2.16 L</h3>
+                    <p>Weekly Income</p>
+                    <small>14 referrals per week</small>
+                </div>
+                
+                <div class="income-card">
+                    <h3>₹9.24 L</h3>
+                    <p>Monthly Income</p>
+                    <small>60 referrals per month</small>
+                </div>
+            </div>
+            
+            <div class="income-actions">
+                <div class="action-box">
+                    <div class="action-icon"><i class="fas fa-link"></i></div>
+                    <h4>Share Your Link</h4>
+                    <p>Post daily on Facebook, WhatsApp & Instagram</p>
+                </div>
+                
+                <div class="action-box">
+                    <div class="action-icon"><i class="fas fa-robot"></i></div>
+                    <h4>AI Generates Leads</h4>
+                    <p>Let technology work for you—no meetings or selling</p>
+                </div>
+                
+                <div class="action-box">
+                    <div class="action-icon"><i class="fas fa-bolt"></i></div>
+                    <h4>Earn Instantly</h4>
+                    <p>Receive payment after each successful referral</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Referral Program -->
+    <section class="skills-section" id="refer">
+        <div class="container">
+            <h2 class="section-title">IndiaStudent.com Referral Program</h2>
+            <p class="subtext" style="font-size: 1.5rem; margin-bottom: 20px;">Learn – Earn – Refer</p>
+            <p class="subtext" style="font-size: 1.8rem; color: #4dffc3; font-weight: 700; line-height: 30px;">Your Network is Your NETWORTH</p>
+            
+            <div class="skills-grid" style="margin-top: 50px;">
+                <div class="skill-box" style="background: rgba(77, 184, 255, 0.1);">
+                    <div class="skill-icon"><i class="fas fa-users"></i></div>
+                    <h3>Build Your Network</h3>
+                    <p>Connect with students and professionals to expand your reach.</p>
+                </div>
+                
+                <div class="skill-box" style="background: rgba(77, 184, 255, 0.1);">
+                    <div class="skill-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Track Your Earnings</h3>
+                    <p>Monitor your referral success with our dashboard.</p>
+                </div>
+                
+                <div class="skill-box" style="background: rgba(77, 184, 255, 0.1);">
+                    <div class="skill-icon"><i class="fas fa-tools"></i></div>
+                    <h3>AI Support Tools</h3>
+                    <p>Use our AI-powered tools to maximize your referral success.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="cta-section" id="signup">
+        <div class="container">
+            <!-- <h2 class="section-title">Start Your Income Journey Today!</h2>
+            <p class="subtext">Take the first step towards financial independence</p> -->
+            
+           
+            <div class="cta-grid">
+                <div class="cta-box">
+                    <h3><i class="fas fa-book-open"></i> Domain Real Estate Learn & Earn Lakhs</h3>
+                </div>
+
+                <div class="cta-box">
+                    <h3><i class="fas fa-certificate"></i> Digital Marketing & Mobile Marketing</h3>
+                </div>
+
+                <div class="cta-box">
+                    <h3><i class="fas fa-rocket"></i> Ebook Creation Learn & Earn Lakhs</h3>
+                </div>
+            </div>
+
+            <br/>
+
+            <div class="cta-grid">
+                <div class="cta-box">
+                    <h3><i class="fas fa-id-badge"></i> Boost Sales with our AI Tools, Ai agents</h3>
+                </div>
+
+                <div class="cta-box">
+                    <h3><i class="fas fa-file-invoice-dollar"></i> Learn Bulk WhatsApp Course & Get 1 Lakh Credits Free</h3>
+                </div>
+
+                <div class="cta-box">
+                    <h3><i class="fas fa-briefcase"></i> Learn Any Course & Make Money Online</h3>
+                </div>
+            </div>
+            <!-- <div class="cta-grid">
+                <div class="cta-box">
+                    <h3><i class="fas fa-book-open"></i> Explore Courses</h3>
+                    <a routerLink="/courses" class="btn-outline">View All Courses</a>
+                </div>
+
+                <div class="cta-box">
+                    <h3><i class="fas fa-certificate"></i> Trademark Certificate</h3>
+                    <a routerLink="/govtCompliance" class="btn-outline">View</a>
+                </div>
+
+                <div class="cta-box">
+                    <h3><i class="fas fa-rocket"></i> Startup Certificate</h3>
+                    <a routerLink="/govtCompliance" class="btn-outline">View</a>
+                </div>
+            </div>
+
+            <br/>
+
+            <div class="cta-grid">
+                <div class="cta-box">
+                    <h3><i class="fas fa-id-badge"></i> CIN Certificate</h3>
+                    <a routerLink="/govtCompliance" class="btn-outline">View</a>
+                </div>
+
+                <div class="cta-box">
+                    <h3><i class="fas fa-file-invoice-dollar"></i> GST</h3>
+                    <a routerLink="/govtCompliance" class="btn-outline">View</a>
+                </div>
+
+                <div class="cta-box">
+                    <h3><i class="fas fa-briefcase"></i> Udyam</h3>
+                    <a routerLink="/govtCompliance" class="btn-outline">View</a>
+                </div>
+            </div> -->
+
+        </div>
+    </section>
+
+
+    <script>
+        // Simple script for smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Header background on scroll
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('.header');
+            if(window.scrollY > 50) {
+                header.style.background = 'rgba(2, 11, 24, 0.98)';
+                header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.2)';
+            } else {
+                header.style.background = 'rgba(2, 11, 24, 0.95)';
+                header.style.boxShadow = 'none';
+            }
+        });
+    </script>

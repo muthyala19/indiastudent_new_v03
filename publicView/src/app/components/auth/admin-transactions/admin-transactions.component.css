@@ -1,0 +1,111 @@
+:host {
+  display: block;
+}
+
+.status-completed {
+  background-color: #28a745 !important;
+  color: white;
+}
+
+.status-pending {
+  background-color: #ffc107 !important;
+  color: #212529;
+}
+
+.status-processing {
+  background-color: #17a2b8 !important;
+  color: white;
+}
+
+.status-failed {
+  background-color: #dc3545 !important;
+  color: white;
+}
+
+.status-refunded {
+  background-color: #6c757d !important;
+  color: white;
+}
+
+.type-payment {
+  background-color: #28a745 !important;
+  color: white;
+}
+
+.type-refund {
+  background-color: #dc3545 !important;
+  color: white;
+}
+
+.type-commission {
+  background-color: #17a2b8 !important;
+  color: white;
+}
+
+.type-withdrawal {
+  background-color: #ffc107 !important;
+  color: #212529;
+}
+
+.type-subscription {
+  background-color: #6f42c1 !important;
+  color: white;
+}
+
+.text-success {
+  color: #28a745 !important;
+}
+
+.text-danger {
+  color: #dc3545 !important;
+}
+
+.table-responsive {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+mat-table {
+  width: 100%;
+}
+
+mat-row:hover {
+  background-color: #f8f9fa;
+  transition: background-color 0.2s ease;
+}
+
+.card {
+  border: none;
+  border-radius: 12px;
+}
+
+.card-header {
+  border-radius: 12px 12px 0 0 !important;
+}
+
+.btn-group-sm .btn {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 768px) {
+  .table-responsive {
+    overflow-x: auto;
+  }
+  
+  mat-cell, mat-header-cell {
+    padding: 8px 4px;
+    font-size: 0.9rem;
+  }
+  
+  .row.mb-4 {
+    .col-md-4 {
+      margin-bottom: 1rem;
+    }
+  }
+  
+  .mat-column-paymentMethod,
+  .mat-column-actions {
+    display: none;
+  }
+}
