@@ -137,13 +137,13 @@
         $(window).on('scroll', function () {
           var currentScroll = $(this).scrollTop();
            if($(window).width()<700){
-              $('.fixed-header').addClass('fixed-moving-top').removeClass('fixed-moving-bottom');
+              // $('.fixed-header').addClass('fixed-moving-top').removeClass('fixed-moving-bottom');
             }
       
           if (currentScroll > lastScrollTop) {
             // SCROLL DOWN
             console.log('Scrolling Down');
-            $('.footer-float-btn').addClass('scrolled-top').removeClass('scrolled-bottom');
+            // $('.footer-float-btn').addClass('scrolled-top').removeClass('scrolled-bottom');
             // if($(window).width()<700){
             //   $('.fixed-header').addClass('fixed-moving-top').removeClass('fixed-moving-bottom');
             // }
@@ -151,9 +151,9 @@
           } else {
             // SCROLL UP
             console.log('Scrolling Up');
-            $('.footer-float-btn').addClass('scrolled-bottom').removeClass('scrolled-top');
+            // $('.footer-float-btn').addClass('scrolled-bottom').removeClass('scrolled-top');
             if($(window).width()<700){
-              $('.fixed-header').addClass('fixed-moving-bottom').removeClass('fixed-moving-top');
+              // $('.fixed-header').addClass('fixed-moving-bottom').removeClass('fixed-moving-top');
             }
           }
       

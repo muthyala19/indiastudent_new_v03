@@ -11,7 +11,7 @@ body {
     font-weight: 400;
     overflow-x: hidden;
     box-sizing: border-box;
-    width: 106% !important;
+    /* width: 106% !important; */
     padding-right: 9px !important;
 }
 

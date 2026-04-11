@@ -126,7 +126,7 @@
     .footer-widget li{color: #fff;}
     .footer-float-btn {
     position: fixed;
-    bottom: 42px;
+    bottom: 0px;
     left: .5%;
     z-index: 999;
     width: 100%;
@@ -187,11 +187,11 @@
     if (currentScroll > lastScrollTop) {
       // SCROLL DOWN
       console.log('Scrolling Down');
-      $('.footer-float-btn').addClass('scrolled-top').removeClass('scrolled-bottom');
+      // $('.footer-float-btn').addClass('scrolled-top').removeClass('scrolled-bottom');
     } else {
       // SCROLL UP
       console.log('Scrolling Up');
-      $('.footer-float-btn').addClass('scrolled-bottom').removeClass('scrolled-top');
+      // $('.footer-float-btn').addClass('scrolled-bottom').removeClass('scrolled-top');
     }
 
     lastScrollTop = currentScroll <= 0 ? 0 : currentScroll;

@@ -10,8 +10,11 @@ export class ConfigService {
   // readonly apiUrl = 'http://localhost/indiastudent_new_v02/backEnd/auth';
   // readonly emailUrl = 'http://localhost:4200';
 
-  readonly apiUrl = 'http://indiastudent.com/api/auth';
-  readonly emailUrl = 'http://indiastudent.com';
+  // readonly apiUrl = 'http://indiastudent.com/api/auth';
+  // readonly emailUrl = 'http://indiastudent.com';
+
+  readonly apiUrl = 'http://studentindia.com/api/auth';
+  readonly emailUrl = 'http://studentindia.com';
   
   // readonly apiUrl = 'http://test.indiastudent.com/api/auth';
   // readonly emailUrl = 'http://test.indiastudent.com';
